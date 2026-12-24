@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vectra">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-12-24.4">
+<meta name="build" content="2026-12-24.5">
 <meta name="theme-color" content="#05080a">
 <style>
   :root {
@@ -94,8 +94,6 @@
 
   #ctl { grid-area: ctl; display: grid; grid-template-columns: 2fr 1.05fr 1fr; gap: 7px; }
   #ctl .btn { padding: 0 4px; min-width: 0; white-space: normal; }
-  body.tight .btn { font-size: 12px; letter-spacing: .02em; padding: 0 8px; }
-  body.tight #ctl .btn { font-size: 11.5px; letter-spacing: 0; padding: 0 3px; }
   #mode { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; position: relative; }
   #mode span { display: grid; place-items: center; border-radius: 2px; color: var(--dim); }
   #mode[aria-checked="false"] span:first-child,
@@ -115,7 +113,7 @@
   #start { position: absolute; inset: 0; z-index: 10; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 5vh, 44px);
     padding: calc(env(safe-area-inset-top) + 20px) 26px calc(env(safe-area-inset-bottom) + 20px); background: var(--bg); transition: background-color .55s ease-out; }
   #engage { position: relative; flex: none; width: min(68vw, 40vh, 320px); aspect-ratio: 1; padding: 0; border-radius: 50%; background: none; color: var(--text); transition: transform .22s cubic-bezier(.2,1.6,.4,1); }
-  
+
   #cField { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .65s cubic-bezier(.6,0,.15,1), opacity .25s .45s; }
   #goLbl { position: absolute; inset: 0; display: grid; place-content: center; font: 700 clamp(20px, 3.8vh, 30px)/1.1 var(--label); letter-spacing: .08em; white-space: pre; text-align: center; }
   #startText { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; text-align: center; animation: rise .35s cubic-bezier(.2,.8,.2,1) backwards; } @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
@@ -227,17 +225,15 @@
   }
   @media (max-height: 500px) and (orientation: portrait) { #vDrive { grid-template-rows: 40px minmax(0,1fr) auto auto minmax(0,1.1fr); } #stats, #region, #coords { display: none; } #placeBox { padding: 6px 10px; } #town { font-size: 26px; } #road { font-size: 13px; margin-top: 2px; } #vTouch p { font-size: 11px; } }
 
-
   /* ---------- motion & polish ---------- */
-  .btn, #nav button, .card { transition: transform .22s cubic-bezier(.2,1.6,.4,1), background-color .2s, color .2s, border-color .2s, opacity .2s; }
-  .btn:active, .card:active, #nav button:active { transform: scale(.95); }
+  .btn, #nav button{ transition: transform .22s cubic-bezier(.2,1.6,.4,1), background-color .2s, color .2s, border-color .2s, opacity .2s; }
+  .btn:active, #nav button:active { transform: scale(.95); }
   .panel { border-radius: 10px; } .btn { border-radius: 8px; } #mode span { border-radius: 6px; }
   @keyframes inR { from { opacity: 0; transform: translateX(34px) scale(.985); } } @keyframes inL { from { opacity: 0; transform: translateX(-34px) scale(.985); } }
   @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
   .view.fromR { animation: inR .42s cubic-bezier(.16,1,.3,1); } .view.fromL { animation: inL .42s cubic-bezier(.16,1,.3,1); }
   #top h1 { font-size: 25px; letter-spacing: .08em; } #top h1 span { display: inline; margin: 0 0 0 7px; font-size: 15px; letter-spacing: .08em; }
   #topBtns { display: flex; gap: 7px; height: 40px; }
-  #idBtn { padding: 0 10px; min-width: 58px; display: flex; align-items: center; justify-content: center; gap: 6px; } #idBtn canvas { position: static; width: 26px; height: 26px; }
   #nav { position: relative; grid-template-columns: repeat(6, 1fr); }
   #nav button, #nav button[aria-selected="true"] { border-top-color: transparent; transition: color .25s, transform .22s; }
   #navInk { position: absolute; top: -2px; left: 0; width: 16.6667%; height: 3px; background: var(--gyro); transition: transform .45s cubic-bezier(.3,1.35,.5,1); }
@@ -268,10 +264,7 @@
   #talkPill { padding: 0 11px; border-color: var(--vib); color: var(--vib); touch-action: none; } #talkPill.on { background: var(--vib); color: var(--bg); } #app.call #sub { display: none; } #nav button.live { color: var(--vib) !important; }
 
   /* ---------- lab ---------- */
-  #vLab { position: relative; }
-  #hero { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 8px; } #rushBtn { position: relative; overflow: hidden; text-align: left; padding: 0 14px; border-radius: 10px; color: #fff; background: linear-gradient(100deg, #ff3d7f, #b5179e 45%, #3a5bff); } #rushBtn b { display: block; font: italic 700 38px/.95 var(--label); } #rushBtn span { display: block; font: 700 14px/1.15 var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #rushBtn .medal { border: 1.5px solid rgba(255,255,255,.7); }
-  #rushBtn::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(105deg, transparent 0 26px, rgba(255,255,255,.13) 26px 34px); animation: whoosh 1.1s linear infinite; pointer-events: none; } @keyframes whoosh { from { transform: translateX(-35.2px); } to { transform: none; } } #rushBtn > * { z-index: 1; } #rushBtn:active { transform: scale(.98); }
-  #worldBtn { height: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; font-size: 14px; color: var(--wave); } #worldBtn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; }
+  #vLab { position: relative; } 
   .full { position: absolute; inset: 0; z-index: 9; background: var(--bg); display: flex; flex-direction: column; gap: 10px; padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 14px); animation: rise .35s cubic-bezier(.16,1,.3,1); } .full h2 { font: 700 clamp(40px, 13vw, 58px)/.95 var(--label); } .full h2 span { color: var(--dim); font-size: .45em; } .full h3 { font: 700 17px/1 var(--label); color: var(--dim); margin-top: auto; } .full p { font: 400 15px/1.35 var(--label); color: #a9bfc1; } .full .btn { height: 52px; flex: none; } .full .main { background: var(--gyro); border-color: var(--gyro); color: var(--bg); }
   #meTrack { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; flex: none; } #meBar { display: block; height: 100%; background: var(--gyro); } #meStats { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: auto; } #meStats b { display: block; font: 700 38px/1 var(--label); } #meStats span { font: 700 13px/1 var(--label); color: var(--dim); }
   #meLooks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: auto; } #meLooks button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; height: 74px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 14px/1 var(--label); } #meLooks i { width: 26px; height: 26px; border-radius: 50%; } #meLooks button:disabled { color: var(--dim); } #meLooks button:disabled i { opacity: .28; } #meLooks button[aria-pressed="true"] { border-color: var(--gyro); box-shadow: inset 0 0 0 1px var(--gyro); }
@@ -279,13 +272,6 @@
   #worldList { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 4px; } #worldList .row { flex: 0 1 46px; min-height: 0; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; padding: 0 12px; border-radius: 8px; background: var(--panel); font: 700 19px/1 var(--label); } #worldList .row span:first-child { color: var(--dim); } #worldList .row span:last-child { font-size: 23px; font-variant-numeric: tabular-nums; } #worldList .first span:first-child, #worldList .first span:last-child { color: #ffd23c; } #worldList .me { background: var(--gyro); color: var(--bg); } #worldList .me span { color: var(--bg) !important; }
   #worldList .say { margin: auto; text-align: center; } #worldList .say b { display: block; font: 700 32px/1 var(--label); } #worldList .say span { display: block; margin-top: 8px; font: 400 16px/1.35 var(--label); color: #a9bfc1; max-width: 26ch; } #worldBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #worldBtns .main { grid-column: 1 / 3; } #worldBtns #worldJoin:not(.main) { grid-column: 1 / 3; height: 40px; color: var(--dim); }
   .flat #playScore, .flat #playTop { color: #05080a; text-shadow: none; }
-  #hub { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; grid-template-rows: auto 66px 38px minmax(0, 1fr); gap: 8px; min-height: 0; } #hubTop { display: flex; gap: 8px; height: 56px; }
-  #lv { position: relative; flex: 0 0 74px; text-align: left; color: var(--text); padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; } #lv small { display: block; font: 700 11px/1 var(--label); color: var(--dim); letter-spacing: .06em; } #lv b { display: block; margin-top: 3px; font: 700 26px/1 var(--label); color: var(--gyro); } #lv i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--line); } #lv u { display: block; height: 100%; background: var(--gyro); transition: width .6s cubic-bezier(.2,.8,.2,1); }
-  #dayBtn { flex: 1; min-width: 0; text-align: left; padding: 0 12px; border-radius: 10px; background: #ffd23c; color: #05080a; overflow: hidden; } #dayBtn b, #dayBtn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #dayBtn b { display: block; font: 700 18px/1.05 var(--label); letter-spacing: .01em; } #dayBtn span { display: block; margin-top: 2px; font: 400 14px/1.1 var(--label); } #dayBtn.done { background: var(--panel); color: #ffd23c; box-shadow: inset 0 0 0 1px var(--line); }
-  #hubTop #install { flex: 0 0 74px; height: 56px; padding: 0 4px; white-space: normal; font-size: 13px; line-height: 1.1; color: var(--gyro); }
-  #seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); } #seg button { border-radius: 7px; font: 700 15px/1 var(--label); letter-spacing: .05em; color: var(--dim); } #seg button[aria-pressed="true"] { background: var(--line); color: var(--text); }
-  .game { position: relative; } .medal { position: absolute; top: 10px; right: 10px; width: 13px; height: 13px; border-radius: 50%; } .game.played span { color: var(--text); font-weight: 700; }
-  #gameMenu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; min-height: 0; }
   #playStage { position: absolute; inset: 0; } #playStage:not([hidden]) { animation: rise .32s cubic-bezier(.16,1,.3,1); } #cPlay { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; } #playBack { position: absolute; z-index: 5; top: 8px; left: 8px; height: 42px; background: var(--panel); }
   #playTop { position: absolute; z-index: 2; top: 13px; right: 13px; text-align: right; font: 700 17px/1.15 var(--label); color: var(--dim); white-space: pre; pointer-events: none; }
   #playScore { position: absolute; z-index: 2; left: 0; right: 0; top: 46px; text-align: center; font: 700 60px/1 var(--label); font-variant-numeric: tabular-nums; pointer-events: none; text-shadow: 0 0 14px var(--bg); } #playScore.pop { animation: pop .22s ease-out; } @keyframes pop { 0% { transform: scale(1.28); } }
@@ -296,10 +282,6 @@
   #playOver #playAgain { grid-column: 1 / 3; height: 68px; border-radius: 12px; font-size: 32px; background: var(--gyro); border-color: var(--gyro); color: var(--bg); } #playOver #playShare { grid-column: 1 / 3; height: 44px; }
   #duelBar { position: absolute; z-index: 8; left: 10px; right: 10px; top: calc(env(safe-area-inset-top) + 8px); display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; border-radius: 14px; background: var(--vib); color: var(--bg); animation: rise .3s cubic-bezier(.16,1,.3,1); } #duelBar b { flex: 1; font: 700 18px/1.1 var(--label); } #duelBar .btn { height: 44px; } #duelYes { background: var(--bg); color: var(--text); } #duelNo { background: none; border-color: var(--bg); color: var(--bg); }
   #tick { position: absolute; left: -99px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
-  #labMenu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; min-height: 0; }
-  .card { text-align: left; padding: 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; min-height: 0; min-width: 0; overflow: hidden; color: var(--text); }
-  .card svg { width: clamp(28px, 5.6vh, 48px); height: clamp(28px, 5.6vh, 48px); fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .card b { display: block; font: 700 clamp(18px, 2.8vh, 24px)/1 var(--label); letter-spacing: 0; color: var(--c); } .card span { display: block; margin-top: 4px; min-height: 2.4em; max-height: 2.4em; overflow: hidden; font: 400 14px/1.2 var(--label); color: #a9bfc1; }
   #labStage { position: absolute; inset: 0; } #labStage:not([hidden]) { animation: rise .4s cubic-bezier(.16,1,.3,1); }
   #labBack { position: absolute; z-index: 3; top: 8px; left: 8px; height: 42px; }
   #labTop { position: absolute; z-index: 2; top: 13px; right: 13px; text-align: right; font: 700 17px/1.15 var(--label); color: var(--dim); letter-spacing: .04em; pointer-events: none; white-space: pre; }
@@ -321,14 +303,11 @@
   #idBtns { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 7px; height: 52px; margin-top: 12px; flex: none; } #idBtns .main { background: var(--gyro); border-color: var(--gyro); color: var(--bg); }
 
   /* ---------- start ---------- */
-  @media (max-height: 520px) and (orientation: portrait) { #seis { display: none; } #vSynth { grid-template-rows: minmax(0,1fr) 44px 38px 82px; grid-template-areas: "stage" "scope" "read" "ctl"; } .card span { display: none; } }
+  @media (max-height: 520px) and (orientation: portrait) { #seis { display: none; } #vSynth { grid-template-rows: minmax(0,1fr) 44px 38px 82px; grid-template-areas: "stage" "scope" "read" "ctl"; } }
   @media (orientation: landscape) and (max-height: 560px) {
     #vSynth { grid-template-rows: minmax(0,1fr) minmax(0,1fr) 37px 76px; }
     #vTalk { grid-template-columns: minmax(0, 1fr) 210px; grid-template-rows: minmax(0, 1fr) auto; } #talkBox { grid-row: 1 / 3; } #talkGo { grid-column: 2; grid-row: 1; font-size: 28px; padding: 0 14px; } #talkBar { grid-column: 2; grid-row: 2; height: auto; flex-wrap: wrap; } #talkBar .btn, #talkIn { height: 42px; } #talkBar #talkJoin { flex: 1 1 100%; } #talkIn { flex: 1 1 100%; } #talkBar .btn { flex: 1 1 40%; }
-    #talkText { right: 50%; bottom: 14px; text-align: left; } #talkText b { font-size: 32px; } #talkAgain { right: 50%; }
-    #hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: 44px 40px minmax(0, 1fr); gap: 6px; } #hero { grid-column: 2; grid-row: 1; } #seg { grid-column: 1 / 3; } #rushBtn b { font-size: 24px; } #rushBtn span { font-size: 12px; } #worldBtn { flex-direction: row; } #worldBtn svg { width: 18px; height: 18px; } .card { padding: 6px 10px; } #gameMenu .card svg, #labMenu .card svg { height: 22px; } #gameMenu, #labMenu { gap: 6px; } .full { gap: 5px; padding-top: 8px; } .full h2 { font-size: 26px; } .full .btn { height: 38px; } #meStats b { font-size: 24px; } #meLooks { grid-template-columns: repeat(7, minmax(0, 1fr)); } #meLooks button { height: 48px; gap: 4px; font-size: 12px; } #meLooks i { width: 18px; height: 18px; } #worldList { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 24px; } #worldList .say { grid-column: 1 / 3; } #worldList .row { font-size: 15px; } #worldNote { display: none; } #worldBtns { grid-template-columns: 1fr 1fr 1fr; } #worldBtns #worldJoin { grid-column: auto !important; height: 38px !important; }
-    #hubTop { height: 44px; } #hubTop #install { height: 46px; } #lv { padding: 5px 10px; } #lv b { font-size: 22px; } #gameMenu, #labMenu { grid-column: 1 / 3; } #playScore { top: 6px; font-size: 40px; } #playIntro { padding-top: 10px; gap: 5px; } #playIntro b { font-size: 48px; } #playIntro em { margin-top: 4px; } #playOver { left: 46%; padding: 10px; gap: 5px 8px; } #overWhy, #overXp { display: none; } #playOver #playAgain { grid-column: 1; } #playOver #playShare { grid-column: 2; height: 50px; } #overScore { font-size: 48px; } #playOver #playAgain { height: 50px; font-size: 24px; }
-    #labMenu, #gameMenu { grid-template-columns: repeat(6, minmax(0, 1fr)); } .card span { display: none; } #labText { bottom: 62px; } #labText b { font-size: 40px; } #labGo { height: 44px; }
+    #talkText { right: 50%; bottom: 14px; text-align: left; } #talkText b { font-size: 32px; } #talkAgain { right: 50%; } .full { gap: 5px; padding-top: 8px; } .full h2 { font-size: 26px; } .full .btn { height: 38px; } #meStats b { font-size: 24px; } #meLooks { grid-template-columns: repeat(7, minmax(0, 1fr)); } #meLooks button { height: 48px; gap: 4px; font-size: 12px; } #meLooks i { width: 18px; height: 18px; } #worldList { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 24px; } #worldList .say { grid-column: 1 / 3; } #worldList .row { font-size: 15px; } #worldNote { display: none; } #worldBtns { grid-template-columns: 1fr 1fr 1fr; } #worldBtns #worldJoin { grid-column: auto !important; height: 38px !important; } #playScore { top: 6px; font-size: 40px; } #playIntro { padding-top: 10px; gap: 5px; } #playIntro b { font-size: 48px; } #playIntro em { margin-top: 4px; } #playOver { left: 46%; padding: 10px; gap: 5px 8px; } #overWhy, #overXp { display: none; } #playOver #playAgain { grid-column: 1; } #playOver #playShare { grid-column: 2; height: 50px; } #overScore { font-size: 48px; } #playOver #playAgain { height: 50px; font-size: 24px; } #labText { bottom: 62px; } #labText b { font-size: 40px; } #labGo { height: 44px; }
     #sheet { gap: 9px; } #sheet h2 { font-size: 30px; } #sheet ol { gap: 7px; }
   }
   @media (prefers-reduced-motion: reduce) { .view.fromR, .view.fromL, #labStage:not([hidden]), #idView, #sheet, #startText { animation: none; } #navInk { transition: opacity .3s; } #cField { transition: opacity .3s; } }
@@ -336,9 +315,65 @@
   @media (max-height: 520px) and (orientation: portrait) { #cRite { opacity: .35; } #labNote { font-size: 12.5px; } #labText b { font-size: 38px; } #labText { bottom: 72px; } }
   @media (max-width: 350px) { #app.call #top h1 { font-size: 19px; letter-spacing: .03em; } #app.call #topBtns .btn { padding: 0 7px; min-width: 0; } #talkPal { font-size: 14px; padding: 0 6px; } #talkText b { font-size: 27px; } #talkText span { font-size: 12.5px; margin-top: 4px; } #talkText { bottom: 9px; } }
   @media (orientation: landscape) and (max-height: 560px) { #talkPal { font-size: 14px; padding: 0 6px; } }
-  @media (max-height: 800px) { .card span { display: none; } .game.played span { display: block; min-height: 0; } } @media (max-height: 640px) { .card span, .game.played span { display: none; } .card svg { width: 22px; height: 22px; } .card { padding: 7px 10px; } #hubTop #lv b { font-size: 21px; margin-top: 1px; } #rushBtn { padding-right: 34px; } } @media (max-height: 520px) and (orientation: portrait) { #hub { grid-template-rows: 40px 42px 32px minmax(0, 1fr); gap: 5px; } #rushBtn { display: flex; align-items: center; gap: 10px; } #rushBtn b { font-size: 28px; } #rushBtn span { font-size: 12px; } #worldBtn { flex-direction: row; font-size: 12px; } #worldBtn svg { width: 18px; height: 18px; } #gameMenu, #labMenu { gap: 5px; } .card { padding: 4px 8px !important; } .card svg { display: none; } .full { gap: 6px; padding-top: 10px; } .full h2 { font-size: 34px; } .full .btn { height: 40px; } #meStats b { font-size: 26px; } #meLooks { gap: 5px; } #meLooks button { height: 50px; gap: 4px; font-size: 12px; } #meLooks i { width: 18px; height: 18px; } #worldList .row { font-size: 15px; } #worldPick b { font-size: 26px; } .full p { font-size: 13px; line-height: 1.2; } #worldBtns { gap: 5px; } #hubTop, #hubTop #install { height: 40px; } #hubTop #lv { padding: 4px 9px; } #hubTop #lv small { font-size: 9px; } #hubTop #lv b { font-size: 20px; margin-top: 0; } #lv { padding: 5px 9px; } #lv b { font-size: 21px; margin-top: 1px; } #dayBtn b { font-size: 15px; } #dayBtn span { font-size: 12px; } .card { justify-content: center; gap: 3px; } #playScore { top: 8px; font-size: 42px; } #playIntro b { font-size: 56px; } #overScore { font-size: 54px; } #playOver { gap: 5px; padding: 12px; } #playOver #playAgain { height: 52px; } }
-  @media (max-width: 350px) { .card { padding: 8px; } .card b { font-size: 16px; } }
+  @media (max-height: 800px) { } @media (max-height: 640px) { } @media (max-height: 520px) and (orientation: portrait) { .full { gap: 6px; padding-top: 10px; } .full h2 { font-size: 34px; } .full .btn { height: 40px; } #meStats b { font-size: 26px; } #meLooks { gap: 5px; } #meLooks button { height: 50px; gap: 4px; font-size: 12px; } #meLooks i { width: 18px; height: 18px; } #worldList .row { font-size: 15px; } #worldPick b { font-size: 26px; } .full p { font-size: 13px; line-height: 1.2; } #worldBtns { gap: 5px; } #playScore { top: 8px; font-size: 42px; } #playIntro b { font-size: 56px; } #overScore { font-size: 54px; } #playOver { gap: 5px; padding: 12px; } #playOver #playAgain { height: 52px; } }
+  @media (max-width: 350px) { }
   @media (min-height: 700px) { body.standalone #app { padding-top: calc(env(safe-area-inset-top) + 22px); } }
+
+  /* ============================================================
+     THE CALM LAYER: no outlines, one filled button a screen, one voice for words
+     ============================================================ */
+  :root { --btn: #142026; --soft: #a9bfc1; --prose: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; }
+  .panel { border: 0; border-radius: 16px; } .btn { border: 0; border-radius: 12px; background: var(--btn); font-size: 17px; letter-spacing: .03em; } .btn:active { background: #20313a; }
+  #top h1 #sub { display: none; } #nav { border: 0; } #nav button { font-size: clamp(15px, 4.6vw, 19px); } #navInk { border-radius: 2px; }
+  #gate p, #tapHelp, #vTouch p, #talkText span, #idSay span, #labNote, #sheet li, #sheet p, #toast, #road, #region, #coords, #whereNote, #skyCard span, #skyFoot, #glassText p, .full p, #playIntro span, #worldList .say span, .card span { font-family: var(--prose); font-weight: 500; letter-spacing: 0; }
+  #gate p, #talkText span, #idSay span, #labNote, #sheet li, #sheet p, .full p, #skyCard span { font-size: 18px; line-height: 1.35; } #vTouch p, #whereNote { font-size: 17px; line-height: 1.3; color: var(--soft); } #tapHelp { min-height: 0; } #tapHelp.big { font: 700 21px/1.1 var(--label); color: var(--text); }
+  #toast { font-size: 17px; line-height: 1.25; border-radius: 12px; padding: 11px 15px; } #skyFoot { font-size: 15px; }
+  .tl { left: 13px; top: 10px; } .tr { right: 13px; top: 10px; } .bl { left: 13px; bottom: 10px; } .br { right: 13px; bottom: 10px; } .strip .hud { top: 9px; } #mapBox #credit { font: 500 11px/1 var(--prose); bottom: 6px; } #spdState, #altState { font: 500 15px/1.1 var(--prose) !important; }
+  .hud b, .strip .tl { font-size: 14px; letter-spacing: .04em; }
+
+  /* you: one ring for level, colours, music and ID */
+  #idBtn { width: 42px; min-width: 42px; height: 42px; padding: 0; border-radius: 50%; background: conic-gradient(var(--gyro) calc(var(--k, 0) * 1turn), #20313a 0); display: grid; place-items: center; } #idBtn b { width: 34px; height: 34px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font: 700 19px/1 var(--label); letter-spacing: 0; padding-top: 1px; } #topBtns { height: 42px; align-items: center; } #cal { color: var(--gyro); } #cal.done { background: var(--gyro); color: var(--bg); }
+  #idGo { display: flex; align-items: center; gap: 14px; text-align: left; min-height: 72px; padding: 10px 16px; border-radius: 16px; background: var(--btn); flex: none; } #idGo canvas { position: static; width: 52px; height: 52px; flex: none; } #idGo b { display: block; font: 700 24px/1 var(--label); } #idGo span { display: block; margin-top: 4px; font: 500 16px/1.2 var(--prose); color: var(--soft); }
+  #meStats { grid-template-columns: repeat(4, 1fr); } #meRow { display: flex; gap: 8px; } #meRow .btn { flex: 1; min-width: 0; } .full h3 { margin-top: 0; } #meLooks { margin: 0 0 auto; } #meLooks button { border: 0; background: none; } #meLooks button[aria-pressed="true"] { background: var(--btn); box-shadow: none; }
+  #worldList .row { background: none; } #worldList .me { background: var(--gyro); } #worldPick .btn { background: none; }
+
+  /* play */
+  #hub { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 40px clamp(96px, 19vh, 168px) 44px minmax(0, 1fr); gap: 8px; min-width: 0; min-height: 0; } #hub.labs { grid-template-rows: 40px minmax(0, 1fr); gap: 14px; } #hub.labs #rushBtn, #hub.labs #dayBtn, #hub.labs #worldBtn { display: none; }
+  #seg { display: flex; align-items: center; gap: 20px; } #seg button { font: 700 26px/1 var(--label); color: #5d747a; height: 40px; transition: color .2s; } #seg button[aria-pressed="true"] { color: var(--text); }
+  #seg #worldBtn { margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 19px; color: var(--soft); } #worldBtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; }
+  #rushBtn { position: relative; overflow: hidden; text-align: left; padding: 0 20px; border-radius: 18px; color: #fff; background: linear-gradient(100deg, #ff3d7f, #b5179e 48%, #3a5bff); transition: transform .22s cubic-bezier(.2,1.6,.4,1); } #rushBtn:active { transform: scale(.98); } #rushBtn b { display: block; font: italic 700 clamp(60px, 12.5vh, 108px)/.86 var(--label); } #rushBtn span { display: block; font: 700 18px/1.2 var(--label); margin-top: 4px; } #rushBtn > * { position: relative; z-index: 1; }
+  #rushBtn::after { content: ''; position: absolute; inset: 0 0 0 -60px; background: repeating-linear-gradient(105deg, transparent 0 40px, rgba(255,255,255,.09) 40px 52px); animation: whoosh 1.6s linear infinite; pointer-events: none; } @keyframes whoosh { from { transform: translateX(0); } to { transform: translateX(53.84px); } }
+  #dayBtn { display: flex; align-items: center; gap: 10px; padding: 0 4px; text-align: left; min-width: 0; } #dayBtn::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #ffd23c; flex: none; } #dayBtn b { font: 700 19px/1 var(--label); white-space: nowrap; } #dayBtn span { margin-left: auto; font: 700 17px/1 var(--label); color: #ffd23c; white-space: nowrap; } #dayBtn.done b { color: var(--soft); }
+  #gameMenu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+  .card { position: relative; min-width: 0; min-height: 0; color: var(--text); } .card svg { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .card b { display: block; font: 700 21px/1 var(--label); }
+  .game { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; } .game svg { width: clamp(34px, 6.4vh, 52px); height: clamp(34px, 6.4vh, 52px); } .game span { display: none !important; } .medal { position: absolute; left: calc(50% + 24px); top: calc(50% - 40px); width: 11px; height: 11px; border-radius: 50%; }
+  #labMenu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); column-gap: 14px; min-height: 0; } #labMenu .card { display: flex; align-items: center; gap: 12px; text-align: left; } #labMenu svg { width: 38px; height: 38px; flex: none; } .card span { display: block; margin-top: 4px; font-size: 15.5px; line-height: 1.15; color: var(--soft); }
+  .round { width: 44px; height: 44px !important; padding: 0; border-radius: 50%; display: grid; place-items: center; } .round svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 3; stroke-linecap: round; } #playBack { background: rgba(20,32,38,.8); } .flat #playBack { background: rgba(5,8,10,.85); }
+  #playOver { border: 0; border-radius: 20px; } #playTop { top: 12px; }
+
+  /* synth: numbers you glance at, and one button to press */
+  #stage .tr, #hit { display: none; } #read { grid-template-columns: repeat(3, 1fr); } #read div { border: 0; } #read div:last-child { display: none; }
+  #mode { grid-column: span 7; padding: 4px; } #mode span { border-radius: 9px; } #mode[aria-checked="false"] span:first-child, #mode[aria-checked="true"] span:last-child { background: #28393f; color: var(--gyro); }
+  #mute { grid-column: span 6; background: var(--gyro); color: var(--bg); font-size: 20px; } #mute[aria-pressed="true"] { background: var(--btn); color: var(--gyro); } #beat, #loop { grid-column: span 3; }
+
+  /* drive */
+  #goMode { border: 0; border-radius: 12px; background: var(--btn); padding: 4px; } #goMode button { border-radius: 9px; font-size: 17px; } #goMode [aria-pressed="true"] { background: #28393f; color: var(--gyro); } #goBar .btn { font-size: 17px; } #gaugeBox, #placeBox { background: none; } #placeBox { padding: 4px 4px 8px; } #town { font-size: clamp(34px, 12vw, 54px); } #road { font-size: 20px; line-height: 1.2; } #region, #coords { font-size: 16px; line-height: 1.3; } #stats div { border: 0; padding-left: 4px; } #stats small { font-size: 13px; } #gpsErr { border: 0; padding: 0; color: var(--g) !important; }
+
+  #unit { font-size: min(17px, 15cqh) !important; } #altU { font-size: min(17px, 13cqh); }
+
+  /* touch */
+  #vTouch .tl, #vTouch .tr { display: none; } #tapBtns { display: flex; } #tapBtns .btn { flex: 1; height: 54px; } #teach { font-size: 20px; } #copyTaps:disabled { display: none; }
+
+  /* talk and sky */
+  #talkPal { background: var(--btn); font-size: 19px; } #talkForget { background: none; } #vTalk[data-st="live"] #talkEnd { background: rgba(20,32,38,.8); } #talkIn { border: 0; background: var(--btn); border-radius: 12px; } #talkIn:focus { box-shadow: inset 0 0 0 2px var(--gyro); } #talkBar .ask { background: var(--g); color: var(--bg); } #talkGo { border-radius: 18px; } #talkGo:disabled { box-shadow: none; }
+  #cSky { transition: opacity .8s; } #vSky:has(#skyMsg.on) #cSky { opacity: .5; } #skyTime .btn { background: rgba(20,32,38,.7); }
+
+  @media (max-width: 350px) { .btn, #goBar .btn, #goMode button { font-size: 14px; letter-spacing: 0; } #seg { gap: 14px; } #seg button { font-size: 21px; } #seg #worldBtn { font-size: 16px; } #mute { font-size: 16px; } #labMenu svg { width: 28px; height: 28px; } #labMenu .card { gap: 9px; } .card b { font-size: 17px; } #dayBtn b { font-size: 17px; } #dayBtn span { font-size: 15px; } #meRow .btn { padding: 0 4px; } }
+  @media (max-height: 640px) and (orientation: portrait) { #meView p, #vDrive #coords, .air #spdState, .air #altState { display: none; } #meView { gap: 9px; } #meLooks { gap: 4px; } #meLooks button { height: 58px; gap: 6px; } #meRow .btn, #meOk { height: 46px; min-height: 0; } .game { gap: 5px; } .game svg { width: 27px; height: 27px; } .card b { font-size: 17px; } .medal { left: calc(50% + 17px); top: calc(50% - 28px); } #hub { grid-template-rows: 36px 78px 32px minmax(0, 1fr); gap: 5px; } #rushBtn b { font-size: 48px; } #rushBtn span { font-size: 15px; margin: 0; } .card span { font-size: 14px; margin-top: 2px; } #town { font-size: 32px; } #road { font-size: 17px; } #region, #coords { font-size: 14.5px; } #gate p, #talkText span, #idSay span, #labNote, #sheet li, #sheet p, #skyCard span { font-size: 16px; } #vTouch p { font-size: 15px; line-height: 1.2; } #idGo { min-height: 60px; } }
+  @media (max-height: 520px) and (orientation: portrait) { #hub { grid-template-rows: 32px 56px 26px minmax(0, 1fr); gap: 4px; } #hub.labs { gap: 6px; } #seg button { height: 32px; } #rushBtn { display: flex; align-items: center; gap: 14px; } #rushBtn b { font-size: 38px; } .game { gap: 3px; } .game svg { width: 23px; height: 23px; } .game b { font-size: 15px; } #labMenu span { display: none; } #gate p, #talkText span, #idSay span, #labNote, #sheet li, #sheet p { font-size: 15px; } .full p { font-size: 14px; } #meView p { display: none; } #meView h2 { font-size: 30px; } #meStats b { font-size: 24px; } #idGo { min-height: 46px; padding: 6px 12px; } #idGo canvas { width: 34px; height: 34px; } #idGo b { font-size: 18px; } #idGo span { font-size: 13px; margin-top: 1px; } #tapBtns .btn { height: 44px; } #vTouch p { font-size: 13.5px; } }
+  @media (orientation: landscape) and (max-height: 560px) { #hub { grid-template-columns: 1.1fr 1fr; grid-template-rows: 32px 68px minmax(0, 1fr); gap: 5px 16px; } #hub.labs { grid-template-rows: 32px minmax(0, 1fr); gap: 5px; } #seg, #gameMenu, #labMenu { grid-column: 1 / 3; } #seg button { height: 32px; font-size: 22px; } #rushBtn { display: flex; align-items: center; gap: 16px; } #rushBtn b { font-size: 46px; } #gameMenu { grid-template-columns: repeat(6, minmax(0, 1fr)); } .game { gap: 4px; } .game svg { width: 24px; height: 24px; } .card b { font-size: 16px; } .medal { left: calc(50% + 15px); top: calc(50% - 24px); } #labMenu { grid-template-columns: repeat(4, minmax(0, 1fr)); } #labMenu svg { width: 28px; height: 28px; } .card span { font-size: 13px; margin-top: 2px; line-height: 1.05; }
+    #idBtn { width: 36px; min-width: 36px; height: 36px; } #idBtn b { width: 29px; height: 29px; font-size: 16px; } #topBtns { height: 36px; } #town { font-size: 28px; } #road { font-size: 16px; } #region, #coords { font-size: 14px; } #gate p, #talkText span, #idSay span, #labNote, #sheet li, #sheet p, #skyCard span { font-size: 15px; line-height: 1.25; } #vTouch p { font-size: 15px; } #tapBtns .btn { height: 42px; } .btn { font-size: 15px; } #mute { font-size: 17px; } #meView { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; align-content: center; } #meView h2, #meView #meTrack { grid-column: 1; } #meView p { display: none; } #meView #idGo { grid-column: 2; grid-row: 1 / 3; min-height: 50px; } #meView #meStats, #meView h3, #meView #meLooks { grid-column: 1 / 3; margin: 0; } #meLooks button { height: 50px; } }
+  @media (prefers-reduced-motion: reduce) { #rushBtn::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -346,7 +381,7 @@
 <main id="app" inert>
   <header id="top">
     <h1>VECTRA<span id="sub">// SYNTH</span></h1>
-    <div id="topBtns"><button id="talkPill" class="btn" type="button" aria-label="Hold to talk" hidden>TALK</button><button id="cal" class="btn" type="button">ZERO</button><button id="idBtn" class="btn" type="button" aria-label="Your Vectra ID"><canvas id="idMini" hidden></canvas>ID</button></div>
+    <div id="topBtns"><button id="talkPill" class="btn" type="button" aria-label="Hold to talk" hidden>TALK</button><button id="cal" class="btn" type="button">ZERO</button><button id="idBtn" type="button" aria-label="You: level, colours, music and ID"><b id="lvN">1</b></button></div>
   </header>
 
   <div id="vSynth" class="view">
@@ -433,9 +468,9 @@
 
   <section id="vLab" class="view" hidden aria-label="Games and experiments">
     <div id="hub">
-    <div id="hubTop"><button id="lv" type="button" aria-label="Your level, medals and colours"><small>LEVEL</small><b id="lvN">1</b><i><u id="lvBar"></u></i></button><button id="dayBtn" type="button"><b id="dayT"></b><span id="dayS"></span></button><button id="install" class="btn" type="button">ADD TO HOME</button></div>
-    <div id="hero"><button id="rushBtn" type="button"><b>RUSH</b><span id="rushS"></span><i id="rushM" class="medal"></i></button><button id="worldBtn" class="btn" type="button"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7" ry="17"/><path d="M8 18h32M8 30h32"/></svg>WORLD</button></div>
-    <div id="seg"><button id="segG" type="button" aria-pressed="true">GAMES</button><button id="segL" type="button" aria-pressed="false">EXPERIMENTS</button></div>
+    <div id="seg"><button id="segG" type="button" aria-pressed="true">Games</button><button id="segL" type="button" aria-pressed="false">Experiments</button><button id="worldBtn" type="button"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7" ry="17"/><path d="M8 18h32M8 30h32"/></svg>World</button></div>
+    <button id="rushBtn" type="button"><b>RUSH</b><span id="rushS"></span></button>
+    <button id="dayBtn" type="button"><b id="dayT"></b><span id="dayS"></span></button>
     <div id="gameMenu"></div>
     <div id="labMenu" hidden>
       <button class="card" data-lab="heart" style="--c:var(--vib)" type="button"><svg viewBox="0 0 48 48"><path d="M24 41S6 30 6 17a9 9 0 0118-3 9 9 0 0118 3c0 13-18 24-18 24z"/><path d="M12 24h7l3-6 4 11 3-5h7"/></svg><div><b>HEART</b><span>Feel your own pulse</span></div></button>
@@ -452,10 +487,10 @@
       <button class="card" data-lab="level" style="--c:#ffd23c" type="button"><svg viewBox="0 0 48 48"><rect x="4" y="16" width="40" height="16" rx="8"/><circle cx="24" cy="24" r="5"/><path d="M17 16v16M31 16v16"/></svg><div><b>LEVEL</b><span>Hang things straight</span></div></button>
     </div>
     </div>
-    <div id="playStage" class="panel" hidden><canvas id="cPlay"></canvas><button id="playBack" class="btn" type="button">GAMES</button><div id="playTop"></div><div id="playScore"></div>
+    <div id="playStage" class="panel" hidden><canvas id="cPlay"></canvas><button id="playBack" class="btn round" type="button" aria-label="Back to the games"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button><div id="playTop"></div><div id="playScore"></div>
       <div id="playIntro"><b id="playName"></b><span id="playHow"></span><em id="playTapTo"></em></div>
       <div id="playOver" hidden><span id="overWhy"></span><b id="overScore"></b><i><u id="overBar"></u></i><em id="overMedal"></em><small id="overXp"></small><button id="playAgain" class="btn" type="button">AGAIN</button><button id="playShare" class="btn" type="button">DARE A FRIEND</button></div></div>
-    <div id="labStage" class="panel" hidden><canvas id="cLab"></canvas><button id="labBack" class="btn" type="button">BACK</button><div id="labTop"></div>
+    <div id="labStage" class="panel" hidden><canvas id="cLab"></canvas><button id="labBack" class="btn round" type="button" aria-label="Back to the experiments"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button><div id="labTop"></div>
       <div id="labText" role="status"><b id="labBig"></b><span id="labNote"></span></div><input id="labIn" type="text" maxlength="15" placeholder="Secret word" aria-label="Secret word" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" hidden><button id="labGo" class="btn" type="button"></button></div>
   </section>
 
@@ -479,7 +514,7 @@
 </section>
 <section id="sheet" hidden aria-label="Add Vectra to your Home Screen"><h2>PUT VECTRA ON YOUR HOME SCREEN</h2><ol id="sheetSteps"></ol><p id="sheetNote"></p><button id="sheetOk" class="btn" type="button">GOT IT</button></section>
 
-<section id="meView" class="full" hidden aria-label="Your level"><h2 id="meLv"></h2><div id="meTrack"><i id="meBar"></i></div><p id="meNext"></p><div id="meStats"></div><h3>YOUR COLOUR</h3><div id="meLooks"></div><button id="meTune" class="btn" type="button"></button><button id="meOk" class="btn main" type="button">DONE</button></section>
+<section id="meView" class="full" hidden aria-label="Your level"><h2 id="meLv"></h2><div id="meTrack"><i id="meBar"></i></div><p id="meNext"></p><button id="idGo" type="button"><canvas id="idMini" hidden></canvas><div><b id="idGoT"></b><span id="idGoS"></span></div></button><div id="meStats"></div><h3>COLOUR</h3><div id="meLooks"></div><div id="meRow"><button id="meTune" class="btn" type="button"></button><button id="install" class="btn" type="button">ADD TO HOME SCREEN</button></div><button id="meOk" class="btn main" type="button">DONE</button></section>
 <section id="worldView" class="full" hidden aria-label="World scores"><h2>WORLD <span>THIS WEEK</span></h2><div id="worldPick"><button id="worldL" class="btn" type="button" aria-label="Previous game">◀</button><b id="worldGame"></b><button id="worldR" class="btn" type="button" aria-label="Next game">▶</button></div><div id="worldList" role="status"></div><p id="worldNote"></p><div id="worldBtns"><button id="worldJoin" class="btn" type="button"></button><button id="worldPlay" class="btn" type="button">PLAY IT</button><button id="worldOk" class="btn" type="button">CLOSE</button></div></section>
 
 <div id="pulse"></div>
@@ -869,11 +904,17 @@ function resize() {
   const h2 = document.querySelector('#start h2'); h2.style.fontSize = ''; const room = $('startText').clientWidth, wide = h2.scrollWidth;
   if (wide > room && room > 0) h2.style.fontSize = Math.floor(parseFloat(getComputedStyle(h2).fontSize) * room / wide) + 'px';
   // Fall back to smaller labels where the condensed iOS fonts are missing or the screen is narrow
-  document.body.classList.remove('tight');
-  const over = [...document.querySelectorAll('#app .btn, #mode span')].some(b => b.scrollWidth > b.clientWidth + 1);
-  document.body.classList.toggle('tight', over || $('app').scrollWidth > innerWidth);
+  fitLabels();
   const mk = (v, stops) => { const g = v.x.createLinearGradient(0, 0, 0, v.h); stops.forEach(([p, c]) => g.addColorStop(p, c)); return g; };
   if (views.cSeis.h) views.cSeis.ink = mk(views.cSeis, [[0, '#ffd23c'], [.25, '#ff3d7f'], [.5, '#a02a5c'], [.75, '#ff3d7f'], [1, '#ffd23c']]);
+}
+// Labels shrink one by one, and only where a phone's font is too wide for them
+function fitLabels() {
+  const btns = [...document.querySelectorAll('#app .btn:not(#whereTo), #mode span, .full .btn')], tabs = [...document.querySelectorAll('#nav button')], size = b => parseFloat(getComputedStyle(b).fontSize);
+  for (const b of [...btns, ...tabs]) b.style.fontSize = '';
+  for (const [b, k, f] of btns.map(b => [b, b.clientWidth / b.scrollWidth, size(b)])) if (k < .99) b.style.fontSize = Math.max(11, Math.floor(f * k * .92)) + 'px';
+  const r = document.createRange(), wide = Math.max(...tabs.map(b => { r.selectNodeContents(b); return r.getBoundingClientRect().width / (b.clientWidth || 1e9); }));
+  if (wide > .88) { const f = Math.max(10, size(tabs[0]) * .88 / wide) + 'px'; for (const b of tabs) b.style.fontSize = f; }
 }
 function glow(x, color, width) {
   x.strokeStyle = color;
@@ -1841,7 +1882,7 @@ function tapHelp(msg) {
   else if (O && O.back) { const m = Mic.on && Teach.full || Teach.motion || Teach.full, joined = m ? m.groups.filter(g => g.length > 1 && !g.every(i => i < 3)) : [];
     h.textContent = (O.err > O.blind * 0.8 ? 'Your back taps feel too alike to place well. Try TEACH AGAIN: firmer taps, a looser grip, no case.' : `Learned. On taps it hadn’t seen, the dot was off by ${size(O.err)} on average.`) + (joined.length ? ` It mixes up: ${joined.map(zoneNames).join('; ')}.` : '') + ' Wrong spot? Touch the picture where you really tapped.'; }
   else if (O) h.textContent = 'Learned from the glass only. TEACH AGAIN and do the back too for a better dot. Or fix it: touch the picture where you really tapped.';
-  else h.textContent = 'Tap the back and watch the dot. It’s guessing until you TEACH IT, which takes about a minute. The mic listens for the knock, and the sound never leaves your phone.';
+  else h.textContent = 'Tap the back and watch the dot. It’s guessing until you teach it. The mic hears the knock, and nothing leaves your phone.';
 }
 function openTouch() { if (!Teach.on) Teach.sens = load('sens', 1); tapHelp(); if (Teach.full || Spot.full) micOn().then(() => tapHelp()); }
 $('teach').addEventListener('click', teachStart);
@@ -2382,7 +2423,7 @@ function sigil(x, me, cx, cy, R, k = 1) {                      // your movement,
 }
 function applyId() {
   const look = lookNow(); setInk(look && look !== 'prism' ? look : Id.me ? idHue(Id.me) : '#b8ff3c');
-  const c = $('idMini'), x = c.getContext('2d'); c.width = c.height = 78; c.hidden = !Id.me; if (Id.me) sigil(x, Id.me, 39, 39, 36);
+  const c = $('idMini'), x = c.getContext('2d'); c.width = c.height = 78; c.hidden = !Id.me; $('idGoT').textContent = Id.me ? Id.me.name : 'MAKE YOUR VECTRA ID'; $('idGoS').textContent = Id.me ? 'See your card' : 'Move the phone. No name, no password.'; if (Id.me) sigil(x, Id.me, 39, 39, 36);
   $('hello').textContent = Id.me ? `Welcome back, ${Id.me.name}.` : 'Your phone has senses.';
 }
 const idSay = (b, n = '') => { $('idBig').textContent = b; $('idNote').textContent = n; };
@@ -2444,7 +2485,7 @@ function drawId(dt, now) {
   else if (Id.step === 'forge') { sigil(x, Id.me, cx, v.h * 0.48, Math.min(v.w, v.h) * 0.46, clamp(Id.t / 2.2, 0.02, 1)); if (Id.t > 2.8) idCard(); }
   else if (Id.step === '') { x.beginPath(); for (let i = 0; i <= 200; i++) { const a = i / 200 * 2 * Math.PI, r = R * (0.75 + 0.25 * Math.sin(a * 5 + now / 900) * Math.cos(a * 3 - now / 1300)); i ? x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r) : x.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } glow(x, ACC, 2); }
 }
-$('idBtn').addEventListener('click', () => { if (!Id.me) motionOn(); idOpen(); });
+$('idBtn').addEventListener('click', () => meOpen()); $('idGo').addEventListener('click', () => { $('meView').hidden = true; if (!Id.me) motionOn(); idOpen(); });
 
 /* ============================================================
    HOME SCREEN, OFFLINE & START SCREEN
@@ -2452,7 +2493,7 @@ $('idBtn').addEventListener('click', () => { if (!Id.me) motionOn(); idOpen(); }
 const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 let androidPrompt = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); androidPrompt = e; });
 $('install').hidden = standalone; document.body.classList.toggle('standalone', standalone);
-$('install').addEventListener('click', () => {
+$('install').addEventListener('click', () => { $('meView').hidden = true;
   if (androidPrompt) { androidPrompt.prompt(); androidPrompt = null; return; }
   const ua = navigator.userAgent, ios = /iPhone|iPad/.test(ua), safari = /Version\/[\d.]+.*Safari/.test(ua) || /CriOS|FxiOS|EdgiOS/.test(ua);
   const steps = !ios ? ['Open your browser’s menu.', 'Choose Install app or Add to Home Screen.'] : safari ? ['Tap the Share button, the square with an arrow. If you don’t see it, tap ••• first.', 'Scroll down and tap Add to Home Screen.', 'Tap Add, then open Vectra from its new icon.'] : ['You’re inside another app. Copy this page’s link.', 'Open Safari and paste it there.', 'Tap Share, then Add to Home Screen.'];
@@ -3011,7 +3052,7 @@ function playOver(why) {
   blip(57, 0.22, 0.5, 'sawtooth', -12); if (Play.duel) { Play.duel.mine = s; Play.duel.me = true; talkSend({ de: s }); }
   setTimeout(() => {
     if (Play.st !== 'over' || Play.g !== g) return; const next = g.m[m]; $('overWhy').textContent = why; $('overScore').textContent = s; $('overMedal').textContent = won ? `TODAY’S CHALLENGE DONE. ${PL.streak} DAY STREAK` : up ? 'LEVEL ' + levelOf(PL.xp) + '!' : m > was ? MNAME[m] + ' MEDAL!' : Play.target ? (s > Play.target ? 'YOU BEAT ' + Play.target + '!' : Play.target - s + 1 + ' MORE TO BEAT IT') : rec && old ? 'NEW BEST!' : next ? `${next - s} MORE FOR ${MNAME[m + 1]}` : 'GOLD AGAIN';
-    $('overMedal').style.color = won || up || m > was || rec ? '#ffd23c' : ''; $('overBar').style.background = MEDAL[Math.min(3, m + 1)]; const from = m ? g.m[m - 1] : 0; $('overBar').style.width = (next ? clamp((s - from) / (next - from), 0.02, 1) : 1) * 100 + '%'; $('overXp').textContent = `+${xp} XP`; const look = LOOKS.find(l => l[0] > lv && l[0] <= levelOf(PL.xp)); if (look) toast(`New colour unlocked: ${look[1]}. Tap LEVEL to wear it.`, 4500); worldSync().then(k => { if (k && k[key] && Play.st === 'over' && Play.key === key) $('overXp').textContent = `+${xp} XP  ·  #${k[key][0]} OF ${k[key][1]} IN THE WORLD THIS WEEK`; }); $('playShare').textContent = Talk.st === 'live' ? 'DUEL ' + themName() : 'DARE A FRIEND'; $('playOver').hidden = false; $('playScore').textContent = ''; duelEnd();
+    $('overMedal').style.color = won || up || m > was || rec ? '#ffd23c' : ''; $('overBar').style.background = MEDAL[Math.min(3, m + 1)]; const from = m ? g.m[m - 1] : 0; $('overBar').style.width = (next ? clamp((s - from) / (next - from), 0.02, 1) : 1) * 100 + '%'; $('overXp').textContent = `+${xp} XP`; const look = LOOKS.find(l => l[0] > lv && l[0] <= levelOf(PL.xp)); if (look) toast(`New colour unlocked: ${look[1]}. Tap your level, top right, to wear it.`, 4500); worldSync().then(k => { if (k && k[key] && Play.st === 'over' && Play.key === key) $('overXp').textContent = `+${xp} XP  ·  #${k[key][0]} OF ${k[key][1]} IN THE WORLD THIS WEEK`; }); $('playShare').textContent = Talk.st === 'live' ? 'DUEL ' + themName() : 'DARE A FRIEND'; $('playOver').hidden = false; $('playScore').textContent = ''; duelEnd();
     if (m > was || won || up) { for (const [i, n] of [74, 78, 81, 86, 90].entries()) bell(n, 0.28, i * 0.08); burst(views.cPlay.w / 2, views.cPlay.h * 0.3, '#ffd23c', 60, 340); }
   }, 480);
 }
@@ -3045,12 +3086,12 @@ $('duelYes').addEventListener('click', () => { const a = Play.ask; if (!a) retur
 /* ---------- the menu ---------- */
 for (const k of GKEYS.filter(k => k !== 'rush')) { const g = GAMES[k], b = document.createElement('button'); b.className = 'card game'; b.type = 'button'; b.dataset.game = k; b.style.setProperty('--c', g.c); b.innerHTML = `<svg viewBox="0 0 48 48">${g.svg}</svg><i class="medal"></i><div><b>${g.n}</b><span>${g.d}</span></div>`; b.addEventListener('click', () => playOpen(k)); $('gameMenu').append(b); }
 function hubDraw() {
-  const l = levelOf(PL.xp), k = (PL.xp - xpAt(l)) / (xpAt(l + 1) - xpAt(l)), D = daily(), done = PL.day === today(), s = streak(); $('lvN').textContent = l; $('lvBar').style.width = Math.max(3, k * 100) + '%'; $('dayBtn').classList.toggle('done', done);
-  $('dayT').textContent = done ? `${s} DAY STREAK` : `${GAMES[D.k].n}: GET ${D.goal}`; $('dayS').textContent = done ? 'New dare tomorrow' : s ? `Today’s dare. Keep your ${s} day streak` : 'Today’s dare';
+  const l = levelOf(PL.xp), k = (PL.xp - xpAt(l)) / (xpAt(l + 1) - xpAt(l)), D = daily(), done = PL.day === today(), s = streak(); $('lvN').textContent = l; $('idBtn').style.setProperty('--k', k.toFixed(3)); $('dayBtn').classList.toggle('done', done);
+  $('dayT').textContent = done ? 'Today’s dare: done' : `Today: get ${D.goal} in ${GAMES[D.k].n}`; $('dayS').textContent = s ? `${s} day streak` : '';
   for (const b of document.querySelectorAll('#gameMenu .game')) { const g = GAMES[b.dataset.game], v = PL.best[b.dataset.game] || 0, m = medalOf(g, v), i = b.querySelector('.medal'); i.style.background = v ? MEDAL[m] : 'transparent'; i.title = MNAME[m]; b.querySelector('span').textContent = v ? 'BEST ' + v : g.d; b.classList.toggle('played', !!v); }
-  $('rushS').textContent = PL.best.rush ? `Best ${PL.best.rush}. Go again?` : 'Every game. Faster and faster'; $('rushM').style.background = PL.best.rush ? MEDAL[medalOf(GAMES.rush, PL.best.rush)] : 'transparent';
+  $('rushS').textContent = PL.best.rush ? `Your best is ${PL.best.rush}` : 'Every game, faster and faster';
 }
-function hubPick(x) { $('gameMenu').hidden = x; $('labMenu').hidden = !x; $('segG').setAttribute('aria-pressed', !x); $('segL').setAttribute('aria-pressed', x); save('hub', x ? 1 : 0); }
+function hubPick(x) { $('hub').classList.toggle('labs', x); $('gameMenu').hidden = x; $('labMenu').hidden = !x; $('segG').setAttribute('aria-pressed', !x); $('segL').setAttribute('aria-pressed', x); save('hub', x ? 1 : 0); }
 $('segG').addEventListener('click', () => hubPick(false)); $('segL').addEventListener('click', () => hubPick(true)); $('dayBtn').addEventListener('click', () => playOpen(daily().k)); 
 /* ---------- LOOKS: colours you earn by levelling up ---------- */
 const LOOKS = [[1, 'YOURS', ''], [3, 'EMBER', '#ff8a2b'], [5, 'ICE', '#8fe9ff'], [7, 'ULTRA', '#c79bff'], [10, 'FLARE', '#ff5fa2'], [14, 'GOLD', '#ffd23c'], [20, 'PRISM', 'prism']];
@@ -3059,11 +3100,11 @@ const setInk = c => { ACC = c; document.documentElement.style.setProperty('--gyr
 setInterval(() => { if (!document.hidden && lookNow() === 'prism') { const h = performance.now() / 60 % 360, f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (0.7 - 0.3 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; setInk('#' + f(0) + f(8) + f(4)); } }, 160);
 function meOpen() {
   const l = levelOf(PL.xp), ms = GKEYS.map(k => medalOf(GAMES[k], PL.best[k] || 0)); $('meLv').textContent = 'LEVEL ' + l; $('meBar').style.width = (PL.xp - xpAt(l)) / (xpAt(l + 1) - xpAt(l)) * 100 + '%'; $('meNext').textContent = `${xpAt(l + 1) - PL.xp} XP to level ${l + 1}`;
-  $('meStats').replaceChildren(...[[ms.filter(m => m > 2).length, 'GOLD', MEDAL[3]], [ms.filter(m => m === 2).length, 'SILVER', MEDAL[2]], [ms.filter(m => m === 1).length, 'BRONZE', MEDAL[1]], [PL.plays, 'PLAYS', ''], [streak(), 'STREAK', '']].map(([n, t, c]) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = n; b.style.color = c; s.textContent = t; d.append(b, s); return d; }));
+  $('meStats').replaceChildren(...[[ms.filter(m => m > 2).length, 'GOLD', MEDAL[3]], [ms.filter(m => m === 2).length, 'SILVER', MEDAL[2]], [ms.filter(m => m === 1).length, 'BRONZE', MEDAL[1]], [streak(), 'STREAK', '']].map(([n, t, c]) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = n; b.style.color = c; s.textContent = t; d.append(b, s); return d; }));
   const at = load('look', 0); $('meLooks').replaceChildren(...LOOKS.map(([need, name, c], i) => { const b = document.createElement('button'), o = l >= need, dot = document.createElement('i'), s = document.createElement('span'); b.type = 'button'; b.disabled = !o; b.setAttribute('aria-pressed', o && i === at); dot.style.background = c === 'prism' ? 'conic-gradient(#ff3d7f,#ffd23c,#b8ff3c,#37e0ff,#c79bff,#ff3d7f)' : c || (Id.me ? idHue(Id.me) : '#b8ff3c'); s.textContent = o ? name : 'LEVEL ' + need; b.append(dot, s); b.addEventListener('click', () => { save('look', i); applyId(); bell(74 + i * 2, 0.3); meOpen(); }); return b; }));
-  $('meTune').textContent = Tune.on ? 'GAME MUSIC: ON' : 'GAME MUSIC: OFF'; $('meView').hidden = false;
+  $('meTune').textContent = Tune.on ? 'MUSIC ON' : 'MUSIC OFF'; $('meView').hidden = false; fitLabels();
 }
-$('lv').addEventListener('click', meOpen); $('meOk').addEventListener('click', () => { $('meView').hidden = true; }); $('meTune').addEventListener('click', () => { Tune.on = Tune.on ? 0 : 1; save('tune', Tune.on); meOpen(); });
+$('meOk').addEventListener('click', () => { $('meView').hidden = true; }); $('meTune').addEventListener('click', () => { Tune.on = Tune.on ? 0 : 1; save('tune', Tune.on); meOpen(); });
 
 /* ---------- WORLD: this week's best scores from everyone who chose to join ---------- */
 const World2 = { i: 0, busy: null, rank: {} }, weekNo = () => Math.floor((Date.now() / 864e5 + 3) / 7), joined = () => !!load('join', '');

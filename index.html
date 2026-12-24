@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vectra">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-12-24.3">
+<meta name="build" content="2026-12-24.4">
 <meta name="theme-color" content="#05080a">
 <style>
   :root {
@@ -269,8 +269,18 @@
 
   /* ---------- lab ---------- */
   #vLab { position: relative; }
-  #hub { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; grid-template-rows: auto 40px minmax(0, 1fr); gap: 8px; min-height: 0; } #hubTop { display: flex; gap: 8px; height: 56px; }
-  #lv { position: relative; flex: 0 0 74px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; } #lv small { display: block; font: 700 11px/1 var(--label); color: var(--dim); letter-spacing: .06em; } #lv b { display: block; margin-top: 3px; font: 700 26px/1 var(--label); color: var(--gyro); } #lv i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--line); } #lv u { display: block; height: 100%; background: var(--gyro); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  #hero { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 8px; } #rushBtn { position: relative; overflow: hidden; text-align: left; padding: 0 14px; border-radius: 10px; color: #fff; background: linear-gradient(100deg, #ff3d7f, #b5179e 45%, #3a5bff); } #rushBtn b { display: block; font: italic 700 38px/.95 var(--label); } #rushBtn span { display: block; font: 700 14px/1.15 var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #rushBtn .medal { border: 1.5px solid rgba(255,255,255,.7); }
+  #rushBtn::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(105deg, transparent 0 26px, rgba(255,255,255,.13) 26px 34px); animation: whoosh 1.1s linear infinite; pointer-events: none; } @keyframes whoosh { from { transform: translateX(-35.2px); } to { transform: none; } } #rushBtn > * { z-index: 1; } #rushBtn:active { transform: scale(.98); }
+  #worldBtn { height: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; font-size: 14px; color: var(--wave); } #worldBtn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; }
+  .full { position: absolute; inset: 0; z-index: 9; background: var(--bg); display: flex; flex-direction: column; gap: 10px; padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 14px); animation: rise .35s cubic-bezier(.16,1,.3,1); } .full h2 { font: 700 clamp(40px, 13vw, 58px)/.95 var(--label); } .full h2 span { color: var(--dim); font-size: .45em; } .full h3 { font: 700 17px/1 var(--label); color: var(--dim); margin-top: auto; } .full p { font: 400 15px/1.35 var(--label); color: #a9bfc1; } .full .btn { height: 52px; flex: none; } .full .main { background: var(--gyro); border-color: var(--gyro); color: var(--bg); }
+  #meTrack { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; flex: none; } #meBar { display: block; height: 100%; background: var(--gyro); } #meStats { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: auto; } #meStats b { display: block; font: 700 38px/1 var(--label); } #meStats span { font: 700 13px/1 var(--label); color: var(--dim); }
+  #meLooks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: auto; } #meLooks button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; height: 74px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 14px/1 var(--label); } #meLooks i { width: 26px; height: 26px; border-radius: 50%; } #meLooks button:disabled { color: var(--dim); } #meLooks button:disabled i { opacity: .28; } #meLooks button[aria-pressed="true"] { border-color: var(--gyro); box-shadow: inset 0 0 0 1px var(--gyro); }
+  #worldPick { display: grid; grid-template-columns: 58px 1fr 58px; align-items: center; text-align: center; } #worldPick b { font: 700 34px/1 var(--label); } #worldPick .btn { padding: 0; }
+  #worldList { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 4px; } #worldList .row { flex: 0 1 46px; min-height: 0; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; padding: 0 12px; border-radius: 8px; background: var(--panel); font: 700 19px/1 var(--label); } #worldList .row span:first-child { color: var(--dim); } #worldList .row span:last-child { font-size: 23px; font-variant-numeric: tabular-nums; } #worldList .first span:first-child, #worldList .first span:last-child { color: #ffd23c; } #worldList .me { background: var(--gyro); color: var(--bg); } #worldList .me span { color: var(--bg) !important; }
+  #worldList .say { margin: auto; text-align: center; } #worldList .say b { display: block; font: 700 32px/1 var(--label); } #worldList .say span { display: block; margin-top: 8px; font: 400 16px/1.35 var(--label); color: #a9bfc1; max-width: 26ch; } #worldBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #worldBtns .main { grid-column: 1 / 3; } #worldBtns #worldJoin:not(.main) { grid-column: 1 / 3; height: 40px; color: var(--dim); }
+  .flat #playScore, .flat #playTop { color: #05080a; text-shadow: none; }
+  #hub { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; grid-template-rows: auto 66px 38px minmax(0, 1fr); gap: 8px; min-height: 0; } #hubTop { display: flex; gap: 8px; height: 56px; }
+  #lv { position: relative; flex: 0 0 74px; text-align: left; color: var(--text); padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; } #lv small { display: block; font: 700 11px/1 var(--label); color: var(--dim); letter-spacing: .06em; } #lv b { display: block; margin-top: 3px; font: 700 26px/1 var(--label); color: var(--gyro); } #lv i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--line); } #lv u { display: block; height: 100%; background: var(--gyro); transition: width .6s cubic-bezier(.2,.8,.2,1); }
   #dayBtn { flex: 1; min-width: 0; text-align: left; padding: 0 12px; border-radius: 10px; background: #ffd23c; color: #05080a; overflow: hidden; } #dayBtn b, #dayBtn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #dayBtn b { display: block; font: 700 18px/1.05 var(--label); letter-spacing: .01em; } #dayBtn span { display: block; margin-top: 2px; font: 400 14px/1.1 var(--label); } #dayBtn.done { background: var(--panel); color: #ffd23c; box-shadow: inset 0 0 0 1px var(--line); }
   #hubTop #install { flex: 0 0 74px; height: 56px; padding: 0 4px; white-space: normal; font-size: 13px; line-height: 1.1; color: var(--gyro); }
   #seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); } #seg button { border-radius: 7px; font: 700 15px/1 var(--label); letter-spacing: .05em; color: var(--dim); } #seg button[aria-pressed="true"] { background: var(--line); color: var(--text); }
@@ -316,7 +326,8 @@
     #vSynth { grid-template-rows: minmax(0,1fr) minmax(0,1fr) 37px 76px; }
     #vTalk { grid-template-columns: minmax(0, 1fr) 210px; grid-template-rows: minmax(0, 1fr) auto; } #talkBox { grid-row: 1 / 3; } #talkGo { grid-column: 2; grid-row: 1; font-size: 28px; padding: 0 14px; } #talkBar { grid-column: 2; grid-row: 2; height: auto; flex-wrap: wrap; } #talkBar .btn, #talkIn { height: 42px; } #talkBar #talkJoin { flex: 1 1 100%; } #talkIn { flex: 1 1 100%; } #talkBar .btn { flex: 1 1 40%; }
     #talkText { right: 50%; bottom: 14px; text-align: left; } #talkText b { font-size: 32px; } #talkAgain { right: 50%; }
-    #hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: 46px minmax(0, 1fr); } #hubTop { height: 46px; } #hubTop #install { height: 46px; } #lv { padding: 5px 10px; } #lv b { font-size: 22px; } #gameMenu, #labMenu { grid-column: 1 / 3; } #playScore { top: 6px; font-size: 40px; } #playIntro { padding-top: 10px; gap: 5px; } #playIntro b { font-size: 48px; } #playIntro em { margin-top: 4px; } #playOver { left: 46%; padding: 10px; gap: 5px 8px; } #overWhy, #overXp { display: none; } #playOver #playAgain { grid-column: 1; } #playOver #playShare { grid-column: 2; height: 50px; } #overScore { font-size: 48px; } #playOver #playAgain { height: 50px; font-size: 24px; }
+    #hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: 44px 40px minmax(0, 1fr); gap: 6px; } #hero { grid-column: 2; grid-row: 1; } #seg { grid-column: 1 / 3; } #rushBtn b { font-size: 24px; } #rushBtn span { font-size: 12px; } #worldBtn { flex-direction: row; } #worldBtn svg { width: 18px; height: 18px; } .card { padding: 6px 10px; } #gameMenu .card svg, #labMenu .card svg { height: 22px; } #gameMenu, #labMenu { gap: 6px; } .full { gap: 5px; padding-top: 8px; } .full h2 { font-size: 26px; } .full .btn { height: 38px; } #meStats b { font-size: 24px; } #meLooks { grid-template-columns: repeat(7, minmax(0, 1fr)); } #meLooks button { height: 48px; gap: 4px; font-size: 12px; } #meLooks i { width: 18px; height: 18px; } #worldList { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 24px; } #worldList .say { grid-column: 1 / 3; } #worldList .row { font-size: 15px; } #worldNote { display: none; } #worldBtns { grid-template-columns: 1fr 1fr 1fr; } #worldBtns #worldJoin { grid-column: auto !important; height: 38px !important; }
+    #hubTop { height: 44px; } #hubTop #install { height: 46px; } #lv { padding: 5px 10px; } #lv b { font-size: 22px; } #gameMenu, #labMenu { grid-column: 1 / 3; } #playScore { top: 6px; font-size: 40px; } #playIntro { padding-top: 10px; gap: 5px; } #playIntro b { font-size: 48px; } #playIntro em { margin-top: 4px; } #playOver { left: 46%; padding: 10px; gap: 5px 8px; } #overWhy, #overXp { display: none; } #playOver #playAgain { grid-column: 1; } #playOver #playShare { grid-column: 2; height: 50px; } #overScore { font-size: 48px; } #playOver #playAgain { height: 50px; font-size: 24px; }
     #labMenu, #gameMenu { grid-template-columns: repeat(6, minmax(0, 1fr)); } .card span { display: none; } #labText { bottom: 62px; } #labText b { font-size: 40px; } #labGo { height: 44px; }
     #sheet { gap: 9px; } #sheet h2 { font-size: 30px; } #sheet ol { gap: 7px; }
   }
@@ -325,7 +336,7 @@
   @media (max-height: 520px) and (orientation: portrait) { #cRite { opacity: .35; } #labNote { font-size: 12.5px; } #labText b { font-size: 38px; } #labText { bottom: 72px; } }
   @media (max-width: 350px) { #app.call #top h1 { font-size: 19px; letter-spacing: .03em; } #app.call #topBtns .btn { padding: 0 7px; min-width: 0; } #talkPal { font-size: 14px; padding: 0 6px; } #talkText b { font-size: 27px; } #talkText span { font-size: 12.5px; margin-top: 4px; } #talkText { bottom: 9px; } }
   @media (orientation: landscape) and (max-height: 560px) { #talkPal { font-size: 14px; padding: 0 6px; } }
-  @media (max-height: 640px) { .card span { display: none; } } @media (max-height: 520px) and (orientation: portrait) { #hub { grid-template-rows: 44px 34px minmax(0, 1fr); gap: 6px; } #hubTop, #hubTop #install { height: 44px; } #lv { padding: 5px 9px; } #lv b { font-size: 21px; margin-top: 1px; } #dayBtn b { font-size: 15px; } #dayBtn span { font-size: 12px; } .card { justify-content: center; gap: 3px; } #playScore { top: 8px; font-size: 42px; } #playIntro b { font-size: 56px; } #overScore { font-size: 54px; } #playOver { gap: 5px; padding: 12px; } #playOver #playAgain { height: 52px; } }
+  @media (max-height: 800px) { .card span { display: none; } .game.played span { display: block; min-height: 0; } } @media (max-height: 640px) { .card span, .game.played span { display: none; } .card svg { width: 22px; height: 22px; } .card { padding: 7px 10px; } #hubTop #lv b { font-size: 21px; margin-top: 1px; } #rushBtn { padding-right: 34px; } } @media (max-height: 520px) and (orientation: portrait) { #hub { grid-template-rows: 40px 42px 32px minmax(0, 1fr); gap: 5px; } #rushBtn { display: flex; align-items: center; gap: 10px; } #rushBtn b { font-size: 28px; } #rushBtn span { font-size: 12px; } #worldBtn { flex-direction: row; font-size: 12px; } #worldBtn svg { width: 18px; height: 18px; } #gameMenu, #labMenu { gap: 5px; } .card { padding: 4px 8px !important; } .card svg { display: none; } .full { gap: 6px; padding-top: 10px; } .full h2 { font-size: 34px; } .full .btn { height: 40px; } #meStats b { font-size: 26px; } #meLooks { gap: 5px; } #meLooks button { height: 50px; gap: 4px; font-size: 12px; } #meLooks i { width: 18px; height: 18px; } #worldList .row { font-size: 15px; } #worldPick b { font-size: 26px; } .full p { font-size: 13px; line-height: 1.2; } #worldBtns { gap: 5px; } #hubTop, #hubTop #install { height: 40px; } #hubTop #lv { padding: 4px 9px; } #hubTop #lv small { font-size: 9px; } #hubTop #lv b { font-size: 20px; margin-top: 0; } #lv { padding: 5px 9px; } #lv b { font-size: 21px; margin-top: 1px; } #dayBtn b { font-size: 15px; } #dayBtn span { font-size: 12px; } .card { justify-content: center; gap: 3px; } #playScore { top: 8px; font-size: 42px; } #playIntro b { font-size: 56px; } #overScore { font-size: 54px; } #playOver { gap: 5px; padding: 12px; } #playOver #playAgain { height: 52px; } }
   @media (max-width: 350px) { .card { padding: 8px; } .card b { font-size: 16px; } }
   @media (min-height: 700px) { body.standalone #app { padding-top: calc(env(safe-area-inset-top) + 22px); } }
 </style>
@@ -422,7 +433,8 @@
 
   <section id="vLab" class="view" hidden aria-label="Games and experiments">
     <div id="hub">
-    <div id="hubTop"><div id="lv"><small>LEVEL</small><b id="lvN">1</b><i><u id="lvBar"></u></i></div><button id="dayBtn" type="button"><b id="dayT"></b><span id="dayS"></span></button><button id="install" class="btn" type="button">ADD TO HOME</button></div>
+    <div id="hubTop"><button id="lv" type="button" aria-label="Your level, medals and colours"><small>LEVEL</small><b id="lvN">1</b><i><u id="lvBar"></u></i></button><button id="dayBtn" type="button"><b id="dayT"></b><span id="dayS"></span></button><button id="install" class="btn" type="button">ADD TO HOME</button></div>
+    <div id="hero"><button id="rushBtn" type="button"><b>RUSH</b><span id="rushS"></span><i id="rushM" class="medal"></i></button><button id="worldBtn" class="btn" type="button"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7" ry="17"/><path d="M8 18h32M8 30h32"/></svg>WORLD</button></div>
     <div id="seg"><button id="segG" type="button" aria-pressed="true">GAMES</button><button id="segL" type="button" aria-pressed="false">EXPERIMENTS</button></div>
     <div id="gameMenu"></div>
     <div id="labMenu" hidden>
@@ -466,6 +478,9 @@
   <div id="idBtns"></div>
 </section>
 <section id="sheet" hidden aria-label="Add Vectra to your Home Screen"><h2>PUT VECTRA ON YOUR HOME SCREEN</h2><ol id="sheetSteps"></ol><p id="sheetNote"></p><button id="sheetOk" class="btn" type="button">GOT IT</button></section>
+
+<section id="meView" class="full" hidden aria-label="Your level"><h2 id="meLv"></h2><div id="meTrack"><i id="meBar"></i></div><p id="meNext"></p><div id="meStats"></div><h3>YOUR COLOUR</h3><div id="meLooks"></div><button id="meTune" class="btn" type="button"></button><button id="meOk" class="btn main" type="button">DONE</button></section>
+<section id="worldView" class="full" hidden aria-label="World scores"><h2>WORLD <span>THIS WEEK</span></h2><div id="worldPick"><button id="worldL" class="btn" type="button" aria-label="Previous game">◀</button><b id="worldGame"></b><button id="worldR" class="btn" type="button" aria-label="Next game">▶</button></div><div id="worldList" role="status"></div><p id="worldNote"></p><div id="worldBtns"><button id="worldJoin" class="btn" type="button"></button><button id="worldPlay" class="btn" type="button">PLAY IT</button><button id="worldOk" class="btn" type="button">CLOSE</button></div></section>
 
 <div id="pulse"></div>
 <div id="toast" role="status"></div>
@@ -2366,7 +2381,7 @@ function sigil(x, me, cx, cy, R, k = 1) {                      // your movement,
   x.globalAlpha = 1;
 }
 function applyId() {
-  ACC = Id.me ? idHue(Id.me) : '#b8ff3c'; document.documentElement.style.setProperty('--gyro', ACC);
+  const look = lookNow(); setInk(look && look !== 'prism' ? look : Id.me ? idHue(Id.me) : '#b8ff3c');
   const c = $('idMini'), x = c.getContext('2d'); c.width = c.height = 78; c.hidden = !Id.me; if (Id.me) sigil(x, Id.me, 39, 39, 36);
   $('hello').textContent = Id.me ? `Welcome back, ${Id.me.name}.` : 'Your phone has senses.';
 }
@@ -2906,45 +2921,105 @@ const GAMES = {
     tap(px, py, w, h) { if (this.rest > 0) return; if (!this.go) { this.ms.push(500); this.note = 'TOO SOON'; jolt(8); blip(40, 0.25, 0.25, 'sawtooth'); } else { const ms = Math.round(performance.now() - this.go); this.ms.push(ms); this.note = ms + ' MS'; burst(px, py, '#fff', 24, 280); bell(ms < 230 ? 86 : ms < 290 ? 81 : 74, 0.35, 0, 1); buzz(); } this.go = 0; this.rest = 1; if (this.ms.length === 5) { const av = this.ms.reduce((a, b) => a + b) / 5; playAdd(Math.max(0, Math.round(600 - av)), 0, 0); return playOver(Math.round(av) + ' MS AVERAGE'); } },
     tick(dt, now, x, w, h) { if (Play.st === 'on') { if (this.rest > 0) { this.rest -= dt; if (this.rest <= 0) this.arm(); } else if (!this.go) { this.wait -= dt; if (this.wait <= 0) this.go = performance.now(); } else if (performance.now() - this.go > 1500) { this.ms.push(500); this.note = 'ASLEEP?'; this.go = 0; this.rest = 1; if (this.ms.length === 5) { playAdd(Math.max(0, Math.round(600 - this.ms.reduce((a, b) => a + b) / 5)), 0, 0); return playOver('WAKE UP'); } } } const lit = this.go && Play.st === 'on'; if (lit) { x.fillStyle = ACC; x.fillRect(0, 0, w, h); } const cy = h * 0.52, R = Math.min(w, h) * 0.24; x.globalAlpha = lit ? 1 : 0.5; ringAt(x, w / 2, cy, R, lit ? '#05080a' : '#3c4f55', 4); x.globalAlpha = 1; word(x, lit ? 'NOW' : this.note, w / 2, cy, lit ? 76 : 32, lit ? '#05080a' : '#fff', R * 1.75); for (let i = 0; i < 5; i++) disc(x, w / 2 + (i - 2) * 24, cy + R + 40, 7, this.ms[i] === undefined ? '#24343a' : this.ms[i] < 250 ? ACC : this.ms[i] < 350 ? '#ffd23c' : '#ff3d7f'); } }
 };
+
+/* ---------- RUSH: every game, a few seconds each, faster and faster ---------- */
+const inkOf = c => c.startsWith('var') ? getComputedStyle(document.documentElement).getPropertyValue(c.slice(4, -1)).trim() || ACC : c;
+const MICRO = {                                                 // goal, seconds, and how to begin mid-action
+  orbit: { n: 3, s: 10, say: n => `REACH ${n} PLANETS` }, stack: { n: 4, s: 9, say: n => `STACK ${n}` }, slice: { n: 4, s: 8, say: n => `SLICE ${n}`, prep: g => { g.n = 12; g.wait = 0.2; } },
+  beat: { n: 8, s: 10, say: n => `SCORE ${n} ON THE BEAT`, prep: g => { g.t = -0.8; } }, chain: { n: 0, s: 9, say: () => 'ONE TAP. CLEAR THE WAVE', prep: (g, w, h) => g.wave(w, h), ok: g => g.sum === 1 },
+  echo: { n: 1, s: 12, say: () => 'PLAY IT BACK', prep: (g, w, h, k) => { while (g.seq.length < Math.min(6, 3 + (k >> 3))) g.seq.push(Math.floor(rnd(0, 4))); g.wait = 0.2; } },
+  flash: { n: 0, s: 6, say: () => 'TAP WHEN IT LIGHTS UP', ok: g => g.ms.length ? g.ms[0] <= 400 : undefined },
+  roll: { n: 2, s: 9, tilt: 1, say: n => `TILT. GRAB ${n}` }, twitch: { n: 3, s: 10, tilt: 1, say: () => 'DO WHAT IT SAYS' }, vault: { n: 1, s: 12, tilt: 1, say: () => 'TWIST TO THE DEEP CLICK' }, ghosts: { n: 2, s: 11, tilt: 1, say: n => `CATCH ${n}` }
+};
+GAMES.rush = { n: 'RUSH', c: '#ff3d7f', d: 'Every game. Faster', how: 'A new game every few seconds. Three lives. Don’t blink.', m: [8, 16, 30], svg: '',
+  start(w, h) { this.pick = seeded((Play.duel ? Play.duel.s : Date.now()) & 0x7fffffff); this.k = 0; this.hp = 3; this.bag = []; this.why = ''; this.wh = [w, h]; this.next(); },
+  next() {
+    if (!this.bag.length) { this.bag = Object.keys(MICRO).filter(k => !MICRO[k].tilt || (S.live && !Play.duel)); for (let i = this.bag.length; i > 1;) { const j = Math.floor(this.pick() * i--); [this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]]; } if (this.bag[this.bag.length - 1] === this.key) this.bag.reverse(); }
+    this.key = this.bag.pop(); const M = this.M = MICRO[this.key]; this.g = GAMES[this.key]; this.goal = M.n && M.n + (this.key === 'vault' || this.key === 'echo' ? 0 : this.k >> 3); this.full = M.s * Math.max(0.62, 1 - this.k * 0.02) + (this.k >> 3) * (M.n ? 0.9 : 0); this.card = this.k ? 1.15 : 1.5; this.on = false; this.ink = inkOf(this.g.c); Play.sub = null; $('playStage').classList.add('flat');
+    blip(62 + (this.k % 5) * 3, 0.2, 0.12); blip(69 + (this.k % 5) * 3, 0.2, 0.2);
+  },
+  go(w, h) { this.on = true; $('playStage').classList.remove('flat'); this.left = this.full; Play.bits = []; Play.r = seeded(Math.floor(this.pick() * 2e9)); Play.sub = { got: 0 }; if (this.g.need && S.haveQ) calibrate(); this.g.start(w, h); if (this.M.prep) this.M.prep(this.g, w, h, this.k); blip(81, 0.22, 0.15); },
+  end(ok, why) { if (!this.on) return; this.on = false; Play.sub = null; this.k++; if (this.g.up) this.g.dr = undefined; try { if (this.key === 'twitch' && window.speechSynthesis) speechSynthesis.cancel(); } catch (_) {}
+    if (ok) { this.why = this.k % 8 === 0 ? 'SPEED UP' : ''; playAdd(1, 0, 0); this.flash = [1, '#b8ff3c']; bell(PENTA[Play.score % 12], 0.3, 0, 0.9); bell(PENTA[Play.score % 12] + 12, 0.16, 0.07, 0.9); buzz(); }
+    else { this.hp--; this.why = why; this.flash = [1, '#ff3d7f']; jolt(16); thud(1); blip(45, 0.25, 0.4, 'sawtooth', -9); playHead(); if (this.hp <= 0) { $('playStage').classList.remove('flat'); return playOver(why); } } this.next(); },
+  tap(...a) { if (this.on && this.g.tap) this.g.tap(...a); }, move(...a) { if (this.on && this.g.move) this.g.move(...a); }, up(...a) { if (this.on && this.g.up) this.g.up(...a); }, motion(...a) { if (this.on && this.g.motion) this.g.motion(...a); },
+  tick(dt, now, x, w, h) {
+    if (Play.st !== 'on') { if (Play.st !== 'over') { const ks = Object.keys(MICRO), n = ks.length; ks.forEach((k, i) => { const a = i / n * 6.283 + now / 2600, R = Math.min(w, h) * 0.38; disc(x, w / 2 + Math.cos(a) * R, h / 2 + Math.sin(a) * R, 9, inkOf(GAMES[k].c)); }); } return; }
+    if (!this.on) { this.card -= dt; const p = clamp(this.card / 1.15, 0, 1), s = 1 + Math.pow(p, 6) * 0.7; x.fillStyle = this.ink; x.fillRect(0, 0, w, h); x.save(); x.translate(w / 2, h * 0.47); x.scale(s, s); word(x, this.g.n, 0, 0, Math.min(w * 0.27, h * 0.3), '#05080a', w * 0.9); x.restore(); word(x, this.M.say(this.goal), w / 2, h * 0.47 + Math.min(w * 0.18, h * 0.22), 26, '#05080a', w * 0.9);
+      if (this.why) { x.fillStyle = '#05080a'; x.fillRect(0, h - 74, w, 40); word(x, this.why, w / 2, h - 53, 22, this.ink, w * 0.9); } if (this.card <= 0) this.go(w, h); }
+    else { this.g.tick(dt, now, x, w, h); if (!this.on || Play.st !== 'on') return; this.left -= dt; const got = Play.sub.got, ok = this.M.ok ? this.M.ok(this.g) : got >= this.goal ? true : undefined;
+      const k = clamp(this.left / this.full, 0, 1); x.fillStyle = '#1c2a30'; x.fillRect(0, h - 12, w, 12); x.fillStyle = k < 0.3 ? '#ff3d7f' : this.ink; x.fillRect(0, h - 12, w * k, 12); if (this.goal > 1) for (let i = 0; i < this.goal; i++) { const W = Math.min(16, (w - 40) / this.goal); disc(x, w / 2 + (i - (this.goal - 1) / 2) * W, h - 26, 4.5, i < got ? '#fff' : '#2f434a'); }
+      if (k < 0.3 && Math.floor(this.left * 4) !== this.tk) { this.tk = Math.floor(this.left * 4); blip(86, 0.07, 0.04, 'square'); }
+      if (ok !== undefined) this.end(ok, ok ? '' : 'TOO SLOW'); else if (this.left <= 0) this.end(false, 'OUT OF TIME'); }
+    if (this.flash && this.flash[0] > 0.02) { x.globalAlpha = this.flash[0] * 0.5; x.fillStyle = this.flash[1]; x.fillRect(0, 0, w, h); x.globalAlpha = 1; this.flash[0] *= Math.exp(-dt / 0.12); }
+  } };
 const LANE = ['#37e0ff', '#b8ff3c', '#ff3d7f'], GKEYS = Object.keys(GAMES), isGame = k => GKEYS.includes(k);
+
+/* ---------- a soundtrack and a room that both wake up as you play well ---------- */
+const Tune = { on: load('tune', 1), at: 0, i: 0, heat: 0, kick: 0, beats: [], motes: Array.from({ length: 46 }, () => [Math.random(), Math.random(), 0.2 + Math.random() * 0.8]) };
+const CHORD = [[38, 62, 65, 69], [34, 62, 65, 70], [41, 60, 65, 69], [36, 60, 64, 67]];
+function strum(midi, at, vol, dur, type, cut) { const c = A.ctx, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = type; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12); f.type = 'lowpass'; f.frequency.setValueAtTime(cut, at); f.frequency.exponentialRampToValueAtTime(Math.max(120, cut * 0.25), at + dur); g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, at + dur); o.connect(f); f.connect(g); g.connect(A.loopBus); o.start(at); o.stop(at + dur + 0.02); }
+function tuneTick(dt) {
+  const c = A.ctx, now = performance.now(), key = Play.key === 'rush' ? Play.g.on ? Play.g.key : '' : Play.key; Tune.heat *= Math.exp(-dt / 3.5);
+  const far = clamp(Play.score / Play.g.m[1], 0, 1), up = clamp(far * 0.75 + Tune.heat * 0.4, 0, 1); Tune.up = lerp(Tune.up || 0, Play.st === 'on' ? up : 0, ease(dt, 0.6)); Tune.kick *= Math.exp(-dt / 0.16);
+  if (!Tune.on || Play.st !== 'on' || !c || c.state !== 'running' || /beat|echo|vault|loud/.test(key)) { Tune.at = 0; Tune.beats = []; return; }     // those games make, or need, their own quiet
+  if (!Tune.at || Tune.at < c.currentTime - 0.2) { Tune.at = c.currentTime + 0.06; Tune.i = 0; }
+  const step = 60 / (Play.key === 'rush' ? 116 + Math.min(44, Play.score * 1.8) : 104 + Tune.up * 26) / 4;
+  while (Tune.at < c.currentTime + 0.14) {
+    const s = Tune.i % 16, ch = CHORD[(Tune.i >> 4) % 4], t = Tune.at, u = Tune.up, wait = t - c.currentTime;
+    if (s % 4 === 0) { thud(0.3 + u * 0.16, wait); Tune.beats.push(now + wait * 1000); } if (s % 8 === 4 && u > 0.3) hiss(0.16, wait, 0.13); if (s % 2 && u > 0.12) hiss(0.045 + u * 0.03, wait, 0.03);
+    if ([0, 3, 6, 10, 12].includes(s)) strum(ch[0] + (s === 10 ? 12 : 0), t, 0.17, step * 2.4, 'sawtooth', 320 + u * 900); if (s === 0) for (const n of ch.slice(1)) strum(n - 12, t, 0.035, step * 15, 'triangle', 1400);
+    if (u > 0.22 && (s % 2 === 0 || u > 0.6)) strum(ch[1 + (Tune.i * 2 + (s >> 2)) % 3] + (u > 0.75 && s % 4 === 2 ? 24 : 12), t, 0.03 + u * 0.035, step * 1.7, 'square', 900 + u * 2600);
+    Tune.i++; Tune.at += step;
+  }
+  while (Tune.beats.length && Tune.beats[0] <= now) { Tune.beats.shift(); Tune.kick = 1; }
+}
+function backdrop(x, w, h, dt, now) {
+  const u = Tune.up || 0, k = calmMotion ? 0 : Tune.kick, ink = Play.ink || ACC, R = Math.max(w, h) * (0.55 + u * 0.25 + k * 0.05), g = x.createRadialGradient(w / 2, h * 1.02, 0, w / 2, h * 1.02, R); g.addColorStop(0, ink); g.addColorStop(1, 'transparent');
+  x.globalAlpha = 0.09 + u * 0.16 + k * (0.03 + u * 0.06); x.fillStyle = g; x.fillRect(0, 0, w, h); const tx = clamp(S.roll, -40, 40) * 0.5, ty = clamp(S.pitch, -40, 40) * 0.5; x.fillStyle = ink;
+  for (const m of Tune.motes) { if (!calmMotion) m[1] -= dt * (0.012 + u * 0.11) * m[2]; if (m[1] < 0) { m[1] = 1; m[0] = Math.random(); } x.globalAlpha = m[2] * (0.16 + u * 0.4); const s = 1 + m[2] * 1.4; x.fillRect(((m[0] * w - tx * m[2]) % w + w) % w, ((m[1] * h + ty * m[2]) % h + h) % h, s, s + u * 16 * m[2]); }
+  x.globalAlpha = 1;
+}
+
 
 /* ---------- the engine ---------- */
 const medalOf = (g, s) => g.m.filter(v => s >= v).length, MNAME = ['', 'BRONZE', 'SILVER', 'GOLD'];
 const levelOf = xp => Math.floor(Math.sqrt(xp / 45)) + 1, xpAt = l => 45 * (l - 1) * (l - 1);
 const today = (d = 0) => { const t = new Date(Date.now() + d * 864e5); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); };
-const daily = () => { const ks = GKEYS.filter(k => !GAMES[k].mic), k = ks[hash(today()) % ks.length], g = GAMES[k]; return { k, goal: g.m[1] }; };
+const daily = () => { const ks = GKEYS.filter(k => !GAMES[k].mic && k !== 'rush'), k = ks[hash(today()) % ks.length], g = GAMES[k]; return { k, goal: g.m[1] }; };
 const streak = () => PL.day === today() || PL.day === today(-1) ? PL.streak : 0;
 function playOpen(k, o = {}) {
   if (!isGame(k)) return; const g = GAMES[k]; if (g.need) motionOn(); if (Lab.cur) labClose(); if (tab !== 'lab') openTab('lab');
-  Object.assign(Play, { key: k, g, st: 'ready', score: 0, bits: [], target: o.target || 0, duel: o.duel || null, seed: o.duel ? o.duel.s : 0 }); $('hub').hidden = true; $('playStage').hidden = false; $('playOver').hidden = true; $('playStage').style.setProperty('--c', g.c); session(); resize();
+  Object.assign(Play, { sub: null, ink: inkOf(g.c), key: k, g, st: 'ready', score: 0, bits: [], target: o.target || 0, duel: o.duel || null, seed: o.duel ? o.duel.s : 0 }); $('hub').hidden = true; $('playStage').hidden = false; $('playOver').hidden = true; $('playStage').style.setProperty('--c', g.c); session(); resize();
   const v = views.cPlay; Play.r = seeded(Play.seed || Date.now()); g.start(v.w, v.h); playHead(); $('playName').textContent = g.n; $('playHow').textContent = g.how; $('playTapTo').textContent = Play.target ? `BEAT ${Play.target}. TAP TO START` : g.mic ? 'TAP TO TURN ON THE MIC' : 'TAP TO START'; $('playIntro').hidden = false; $('playScore').textContent = '';
   $('playIntro').classList.toggle('count', !!Play.duel);
   if (Play.duel) { Play.count = performance.now() + 3200; Play.st = 'count'; $('playTapTo').textContent = '3'; }
 }
-function playHead() { const b = PL.best[Play.key] || 0, d = Play.duel; $('playTop').textContent = d ? `${themName()}\n${d.their}${d.done ? ' FINAL' : ''}` : Play.target ? 'BEAT\n' + Play.target : b ? 'BEST\n' + b : ''; }
+function playHead() { const b = PL.best[Play.key] || 0, d = Play.duel; if (Play.key === 'rush' && Play.st === 'on' && !d) { $('playTop').textContent = 'LIVES\n' + '●'.repeat(Math.max(0, Play.g.hp)) + '○'.repeat(3 - Math.max(0, Play.g.hp)); return; } $('playTop').textContent = d ? `${themName()}\n${d.their}${d.done ? ' FINAL' : ''}` : Play.target ? 'BEAT\n' + Play.target : b ? 'BEST\n' + b : ''; }
 async function playGo() {
   const g = Play.g; if (g.mic && !Mic.on) { $('playTapTo').textContent = 'ALLOW THE MICROPHONE'; const ok = await micOn(); if (Play.g !== g) return; if (!ok) { $('playTapTo').textContent = 'IT NEEDS THE MICROPHONE TO HEAR YOU'; return; } }
-  const v = views.cPlay; Object.assign(Play, { st: 'on', score: 0, bits: [], shake: 0, was: PL.best[Play.key] || 0, beat: false, t0: performance.now() }); Play.r = seeded(Play.duel ? Play.duel.s : Date.now() & 0x7fffffff); if (g.need && S.haveQ) calibrate(); g.start(v.w, v.h); $('playIntro').hidden = $('playOver').hidden = true; $('playScore').textContent = '0'; playHead(); blip(74, 0.2, 0.1); blip(81, 0.2, 0.2);
+  const v = views.cPlay; Object.assign(Play, { st: 'on', score: 0, bits: [], shake: 0, was: PL.best[Play.key] || 0, beat: false, t0: performance.now() }); Play.r = seeded(Play.duel ? Play.duel.s : Date.now() & 0x7fffffff); if (g.need && S.haveQ) calibrate(); g.start(v.w, v.h); $('playIntro').hidden = $('playOver').hidden = true; $('playScore').textContent = '0'; playHead(); Tune.at = 0; Tune.up = 0; Tune.heat = 0; blip(74, 0.2, 0.1); blip(81, 0.2, 0.2);
 }
 function playAdd(n, px, py, note) {
+  Tune.heat = Math.min(1.6, Tune.heat + 0.22); if (Play.sub) { Play.sub.got += n; if (px || py) pop(px, py - 24, note || '+' + n, '#fff'); return; }
   Play.score += n; const e = $('playScore'); e.textContent = Play.score; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); if (px || py) pop(px, py - 24, note || '+' + n, '#fff'); if (Play.duel) talkSend({ ds: Play.score });
   const mark = Play.target || Play.was; if (!Play.beat && mark && Play.score > mark && !Play.duel) { Play.beat = true; pop(views.cPlay.w / 2, views.cPlay.h * 0.32, Play.target ? 'BEATEN!' : 'NEW BEST!', '#ffd23c'); bell(86, 0.3, 0.05); bell(93, 0.2, 0.15); pulse = 0.35; $('pulse').style.color = '#ffd23c'; }
 }
 function playOver(why) {
-  if (Play.st !== 'on') return; const g = Play.g, s = Play.score, old = PL.best[Play.key] || 0, rec = s > old, m = medalOf(g, s), was = medalOf(g, old); Play.st = 'over'; Play.overAt = performance.now(); try { if (Play.key === 'twitch' && window.speechSynthesis) speechSynthesis.cancel(); } catch (_) {}
-  if (rec) PL.best[Play.key] = s; const lv = levelOf(PL.xp); let xp = 5 + Math.round(45 * Math.min(2.5, s / g.m[1])) + (m > was ? 40 : 0); const D = daily(); let won = false; if (Play.key === D.k && s >= D.goal && PL.day !== today()) { PL.streak = streak() + 1; PL.day = today(); won = true; xp += 60; } PL.xp += xp; PL.plays++; save('play', PL); const up = levelOf(PL.xp) > lv;
+  if (Play.st !== 'on') return; if (Play.sub) return GAMES.rush.end(false, why); const g = Play.g, s = Play.score, old = PL.best[Play.key] || 0, rec = s > old, m = medalOf(g, s), was = medalOf(g, old); Play.st = 'over'; Play.overAt = performance.now(); try { if (Play.key === 'twitch' && window.speechSynthesis) speechSynthesis.cancel(); } catch (_) {}
+  if (rec) PL.best[Play.key] = s; const W = weekBest(); if (s > (W.b[Play.key] || 0)) W.b[Play.key] = s; const key = Play.key; const lv = levelOf(PL.xp); let xp = 5 + Math.round(45 * Math.min(2.5, s / g.m[1])) + (m > was ? 40 : 0); const D = daily(); let won = false; if (Play.key === D.k && s >= D.goal && PL.day !== today()) { PL.streak = streak() + 1; PL.day = today(); won = true; xp += 60; } PL.xp += xp; PL.plays++; save('play', PL); const up = levelOf(PL.xp) > lv;
   blip(57, 0.22, 0.5, 'sawtooth', -12); if (Play.duel) { Play.duel.mine = s; Play.duel.me = true; talkSend({ de: s }); }
   setTimeout(() => {
     if (Play.st !== 'over' || Play.g !== g) return; const next = g.m[m]; $('overWhy').textContent = why; $('overScore').textContent = s; $('overMedal').textContent = won ? `TODAY’S CHALLENGE DONE. ${PL.streak} DAY STREAK` : up ? 'LEVEL ' + levelOf(PL.xp) + '!' : m > was ? MNAME[m] + ' MEDAL!' : Play.target ? (s > Play.target ? 'YOU BEAT ' + Play.target + '!' : Play.target - s + 1 + ' MORE TO BEAT IT') : rec && old ? 'NEW BEST!' : next ? `${next - s} MORE FOR ${MNAME[m + 1]}` : 'GOLD AGAIN';
-    $('overMedal').style.color = won || up || m > was || rec ? '#ffd23c' : ''; $('overBar').style.background = MEDAL[Math.min(3, m + 1)]; const from = m ? g.m[m - 1] : 0; $('overBar').style.width = (next ? clamp((s - from) / (next - from), 0.02, 1) : 1) * 100 + '%'; $('overXp').textContent = `+${xp} XP`; $('playShare').textContent = Talk.st === 'live' ? 'DUEL ' + themName() : 'DARE A FRIEND'; $('playOver').hidden = false; $('playScore').textContent = ''; duelEnd();
+    $('overMedal').style.color = won || up || m > was || rec ? '#ffd23c' : ''; $('overBar').style.background = MEDAL[Math.min(3, m + 1)]; const from = m ? g.m[m - 1] : 0; $('overBar').style.width = (next ? clamp((s - from) / (next - from), 0.02, 1) : 1) * 100 + '%'; $('overXp').textContent = `+${xp} XP`; const look = LOOKS.find(l => l[0] > lv && l[0] <= levelOf(PL.xp)); if (look) toast(`New colour unlocked: ${look[1]}. Tap LEVEL to wear it.`, 4500); worldSync().then(k => { if (k && k[key] && Play.st === 'over' && Play.key === key) $('overXp').textContent = `+${xp} XP  ·  #${k[key][0]} OF ${k[key][1]} IN THE WORLD THIS WEEK`; }); $('playShare').textContent = Talk.st === 'live' ? 'DUEL ' + themName() : 'DARE A FRIEND'; $('playOver').hidden = false; $('playScore').textContent = ''; duelEnd();
     if (m > was || won || up) { for (const [i, n] of [74, 78, 81, 86, 90].entries()) bell(n, 0.28, i * 0.08); burst(views.cPlay.w / 2, views.cPlay.h * 0.3, '#ffd23c', 60, 340); }
   }, 480);
 }
-function playClose() { if (Play.duel && !Play.duel.me) talkSend({ de: Play.score }); if (Play.g && Play.g.up) Play.g.dr = undefined; Play.g = null; Play.key = ''; Play.st = 'idle'; Play.duel = null; Play.target = 0; $('playStage').hidden = true; $('hub').hidden = false; micOff(); hubDraw(); session(); }
+function playClose() { Play.sub = null; $('playStage').classList.remove('flat'); if (Play.duel && !Play.duel.me) talkSend({ de: Play.score }); if (Play.g && Play.g.up) Play.g.dr = undefined; Play.g = null; Play.key = ''; Play.st = 'idle'; Play.duel = null; Play.target = 0; $('playStage').hidden = true; $('hub').hidden = false; micOff(); hubDraw(); session(); }
 function drawPlay(dt, now) {
   const v = views.cPlay, x = v.x, g = Play.g; if (!v.w) return; if (Play.st === 'count') { const s = Math.ceil((Play.count - performance.now()) / 1000); if (s !== Play.cs && s > 0) { Play.cs = s; $('playTapTo').textContent = s; blip(69, 0.25, 0.12); } if (s <= 0) { Play.cs = 0; playGo(); } }
   x.save(); x.globalAlpha = 1; x.clearRect(0, 0, v.w, v.h); if (Play.shake > 0.3) { x.translate((Math.random() - 0.5) * Play.shake, (Math.random() - 0.5) * Play.shake); Play.shake *= Math.exp(-dt / 0.09); }
-  g.tick(Play.st === 'on' ? Math.min(dt, 0.05) : dt, now, x, v.w, v.h); x.globalAlpha = 1;
+  tuneTick(dt); backdrop(x, v.w, v.h, dt, now); g.tick(Play.st === 'on' ? Math.min(dt, 0.05) : dt, now, x, v.w, v.h); x.globalAlpha = 1;
   Play.bits = Play.bits.filter(b => (b.t -= dt * (b.s ? 1.1 : 1.8)) > 0); for (const b of Play.bits) { b.x += b.vx * dt; b.y += b.vy * dt; if (b.s) { x.globalAlpha = Math.min(1, b.t); word(x, b.s, clamp(b.x, 50, v.w - 50), b.y, 24, b.ink); } else { b.vy += 260 * dt; x.globalAlpha = b.t; disc(x, b.x, b.y, 1 + b.t * 2.6, b.ink); } } x.globalAlpha = 1; x.restore();
 }
 $('cPlay').addEventListener('pointerdown', e => { const g = Play.g; if (!g) return; const r = $('cPlay').getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; if (Play.st === 'ready') return; if (Play.st === 'on') { try { $('cPlay').setPointerCapture(e.pointerId); } catch (_) {} if (g.tap) g.tap(px, py, r.width, r.height, e.pointerId); } });
@@ -2968,14 +3043,51 @@ function duelEnd() { const d = Play.duel; if (!d || !d.me || $('playOver').hidde
 $('duelYes').addEventListener('click', () => { const a = Play.ask; if (!a) return; if (GAMES[a.g].need) motionOn(); talkSend({ duelOk: 1 }); duelStart(a); }); $('duelNo').addEventListener('click', () => { Play.ask = null; $('duelBar').hidden = true; talkSend({ duelNo: 1 }); });
 
 /* ---------- the menu ---------- */
-for (const k of GKEYS) { const g = GAMES[k], b = document.createElement('button'); b.className = 'card game'; b.type = 'button'; b.dataset.game = k; b.style.setProperty('--c', g.c); b.innerHTML = `<svg viewBox="0 0 48 48">${g.svg}</svg><i class="medal"></i><div><b>${g.n}</b><span>${g.d}</span></div>`; b.addEventListener('click', () => playOpen(k)); $('gameMenu').append(b); }
+for (const k of GKEYS.filter(k => k !== 'rush')) { const g = GAMES[k], b = document.createElement('button'); b.className = 'card game'; b.type = 'button'; b.dataset.game = k; b.style.setProperty('--c', g.c); b.innerHTML = `<svg viewBox="0 0 48 48">${g.svg}</svg><i class="medal"></i><div><b>${g.n}</b><span>${g.d}</span></div>`; b.addEventListener('click', () => playOpen(k)); $('gameMenu').append(b); }
 function hubDraw() {
   const l = levelOf(PL.xp), k = (PL.xp - xpAt(l)) / (xpAt(l + 1) - xpAt(l)), D = daily(), done = PL.day === today(), s = streak(); $('lvN').textContent = l; $('lvBar').style.width = Math.max(3, k * 100) + '%'; $('dayBtn').classList.toggle('done', done);
   $('dayT').textContent = done ? `${s} DAY STREAK` : `${GAMES[D.k].n}: GET ${D.goal}`; $('dayS').textContent = done ? 'New dare tomorrow' : s ? `Today’s dare. Keep your ${s} day streak` : 'Today’s dare';
-  for (const b of document.querySelectorAll('.game')) { const g = GAMES[b.dataset.game], v = PL.best[b.dataset.game] || 0, m = medalOf(g, v), i = b.querySelector('.medal'); i.style.background = v ? MEDAL[m] : 'transparent'; i.title = MNAME[m]; b.querySelector('span').textContent = v ? 'BEST ' + v : g.d; b.classList.toggle('played', !!v); }
+  for (const b of document.querySelectorAll('#gameMenu .game')) { const g = GAMES[b.dataset.game], v = PL.best[b.dataset.game] || 0, m = medalOf(g, v), i = b.querySelector('.medal'); i.style.background = v ? MEDAL[m] : 'transparent'; i.title = MNAME[m]; b.querySelector('span').textContent = v ? 'BEST ' + v : g.d; b.classList.toggle('played', !!v); }
+  $('rushS').textContent = PL.best.rush ? `Best ${PL.best.rush}. Go again?` : 'Every game. Faster and faster'; $('rushM').style.background = PL.best.rush ? MEDAL[medalOf(GAMES.rush, PL.best.rush)] : 'transparent';
 }
 function hubPick(x) { $('gameMenu').hidden = x; $('labMenu').hidden = !x; $('segG').setAttribute('aria-pressed', !x); $('segL').setAttribute('aria-pressed', x); save('hub', x ? 1 : 0); }
-$('segG').addEventListener('click', () => hubPick(false)); $('segL').addEventListener('click', () => hubPick(true)); $('dayBtn').addEventListener('click', () => playOpen(daily().k)); hubPick(!!load('hub', 0)); hubDraw();
+$('segG').addEventListener('click', () => hubPick(false)); $('segL').addEventListener('click', () => hubPick(true)); $('dayBtn').addEventListener('click', () => playOpen(daily().k)); 
+/* ---------- LOOKS: colours you earn by levelling up ---------- */
+const LOOKS = [[1, 'YOURS', ''], [3, 'EMBER', '#ff8a2b'], [5, 'ICE', '#8fe9ff'], [7, 'ULTRA', '#c79bff'], [10, 'FLARE', '#ff5fa2'], [14, 'GOLD', '#ffd23c'], [20, 'PRISM', 'prism']];
+const lookNow = () => { const l = LOOKS[load('look', 0)] || LOOKS[0]; return levelOf(PL.xp) >= l[0] ? l[2] : ''; };
+const setInk = c => { ACC = c; document.documentElement.style.setProperty('--gyro', c); };
+setInterval(() => { if (!document.hidden && lookNow() === 'prism') { const h = performance.now() / 60 % 360, f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (0.7 - 0.3 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; setInk('#' + f(0) + f(8) + f(4)); } }, 160);
+function meOpen() {
+  const l = levelOf(PL.xp), ms = GKEYS.map(k => medalOf(GAMES[k], PL.best[k] || 0)); $('meLv').textContent = 'LEVEL ' + l; $('meBar').style.width = (PL.xp - xpAt(l)) / (xpAt(l + 1) - xpAt(l)) * 100 + '%'; $('meNext').textContent = `${xpAt(l + 1) - PL.xp} XP to level ${l + 1}`;
+  $('meStats').replaceChildren(...[[ms.filter(m => m > 2).length, 'GOLD', MEDAL[3]], [ms.filter(m => m === 2).length, 'SILVER', MEDAL[2]], [ms.filter(m => m === 1).length, 'BRONZE', MEDAL[1]], [PL.plays, 'PLAYS', ''], [streak(), 'STREAK', '']].map(([n, t, c]) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = n; b.style.color = c; s.textContent = t; d.append(b, s); return d; }));
+  const at = load('look', 0); $('meLooks').replaceChildren(...LOOKS.map(([need, name, c], i) => { const b = document.createElement('button'), o = l >= need, dot = document.createElement('i'), s = document.createElement('span'); b.type = 'button'; b.disabled = !o; b.setAttribute('aria-pressed', o && i === at); dot.style.background = c === 'prism' ? 'conic-gradient(#ff3d7f,#ffd23c,#b8ff3c,#37e0ff,#c79bff,#ff3d7f)' : c || (Id.me ? idHue(Id.me) : '#b8ff3c'); s.textContent = o ? name : 'LEVEL ' + need; b.append(dot, s); b.addEventListener('click', () => { save('look', i); applyId(); bell(74 + i * 2, 0.3); meOpen(); }); return b; }));
+  $('meTune').textContent = Tune.on ? 'GAME MUSIC: ON' : 'GAME MUSIC: OFF'; $('meView').hidden = false;
+}
+$('lv').addEventListener('click', meOpen); $('meOk').addEventListener('click', () => { $('meView').hidden = true; }); $('meTune').addEventListener('click', () => { Tune.on = Tune.on ? 0 : 1; save('tune', Tune.on); meOpen(); });
+
+/* ---------- WORLD: this week's best scores from everyone who chose to join ---------- */
+const World2 = { i: 0, busy: null, rank: {} }, weekNo = () => Math.floor((Date.now() / 864e5 + 3) / 7), joined = () => !!load('join', '');
+const myName = () => { if (Id.me) return Id.me.name; let a = load('alias', ''); if (!a) { const f = FIRST.flat(), l = LAST.flat(); a = f[Math.floor(Math.random() * f.length)] + ' ' + l[Math.floor(Math.random() * l.length)]; save('alias', a); } return a; };
+async function board(op, more = {}) { const c = new AbortController(), t = setTimeout(() => c.abort(), 7000); try { const r = await fetch('/api/board', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, key: load('join', ''), ...more }), signal: c.signal }); return r.ok ? await r.json() : null; } catch (_) { return null; } finally { clearTimeout(t); } }
+const weekBest = () => PL.wk && PL.wk.w === weekNo() ? PL.wk : (PL.wk = { w: weekNo(), b: {}, sent: {} });
+async function worldSync() {                                    // scores made with no signal go up next time
+  if (!joined()) return; const W = weekBest(), name = myName(), due = Object.fromEntries(Object.entries(W.b).filter(([k, v]) => v > (W.sent[k] || 0) || W.as !== name)); if (!Object.keys(due).length) return;
+  const r = await board('sync', { name, week: W.w, scores: due }); if (!r || !r.ranks) return; for (const k in r.ranks) { W.sent[k] = Math.max(W.sent[k] || 0, due[k]); World2.rank[k] = r.ranks[k]; } W.as = name; save('play', PL); return r.ranks;
+}
+function worldOpen(k) { World2.i = Math.max(0, GKEYS.indexOf(k || 'rush')); $('worldView').hidden = false; worldDraw(); }
+async function worldDraw() {
+  const k = GKEYS[World2.i], g = GAMES[k], tok = World2.busy = {}; $('worldGame').textContent = g.n; $('worldGame').style.color = g.c; const L = $('worldList'); const say = (t, s) => { const d = document.createElement('div'), b = document.createElement('b'), p = document.createElement('span'); d.className = 'say'; b.textContent = t; p.textContent = s; d.append(b, p); L.replaceChildren(d); };
+  $('worldJoin').textContent = joined() ? 'LEAVE' : 'JOIN AS ' + myName(); $('worldJoin').classList.toggle('main', !joined()); $('worldNote').textContent = joined() ? `You’re ${myName()}. Your best scores go up by themselves.` : 'Joining shares your best scores under that codename. Nothing else.'; say('LOADING', '');
+  await worldSync(); const r = await board('top', { game: k }); if (World2.busy !== tok) return; if (!r || !r.top) return say('NO SIGNAL', 'The world board needs the internet. Your scores are safe on this phone.'); if (!r.top.length) return say('NOBODY YET', 'First score of the week takes the crown.');
+  const rows = r.top.map(([name, v, me], i) => [i + 1, name, v, me]); if (r.me && r.me[0] > rows.length) rows.splice(rows.length - 1, 1, [r.me[0], myName(), r.me[1], 1]);
+  L.replaceChildren(...rows.map(([n, name, v, me]) => { const d = document.createElement('div'); d.className = 'row' + (me ? ' me' : '') + (n === 1 ? ' first' : ''); for (const t of [n, name, v]) { const s = document.createElement('span'); s.textContent = t; d.append(s); } return d; }));
+}
+const worldStep = d => { World2.i = (World2.i + d + GKEYS.length) % GKEYS.length; worldDraw(); };
+$('worldBtn').addEventListener('click', () => worldOpen()); $('worldL').addEventListener('click', () => worldStep(-1)); $('worldR').addEventListener('click', () => worldStep(1)); $('worldOk').addEventListener('click', () => { World2.busy = null; $('worldView').hidden = true; });
+$('worldPlay').addEventListener('click', () => { World2.busy = null; $('worldView').hidden = true; playOpen(GKEYS[World2.i]); });
+$('worldJoin').addEventListener('click', async () => { if (joined()) { const r = await board('forget'); if (!r || !r.ok) return toast('Couldn’t reach the board, so you’re still on it. Try again with signal.', 4000); save('join', ''); PL.wk = null; World2.rank = {}; save('play', PL); toast('Your scores are off the board.', 2500); } else { save('join', hex32()); const W = weekBest(); W.sent = {}; bell(81, 0.3); bell(86, 0.3, 0.1); } worldDraw(); });
+$('rushBtn').addEventListener('click', () => playOpen('rush')); $('overXp').addEventListener('click', () => { if (joined()) worldOpen(Play.key); });
+hubPick(!!load('hub', 0)); hubDraw(); applyId();
 
 /* ---------- tabs ---------- */
 
